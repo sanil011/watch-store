@@ -1,0 +1,49 @@
+"use client";
+
+import { createTheme, ThemeProvider } from "@mui/material";
+import { grey } from "@mui/material/colors";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import { Provider } from "react-redux";
+import { Toaster } from "react-hot-toast";
+import store from "@/store/store";
+
+const theme = createTheme({
+  palette: {
+    mode: "light",
+    white: {
+      main: "#fbfbfb",
+    },
+    primary: {
+      main: "#9b834d",
+    },
+    secondary: {
+      main: grey[900],
+    },
+    grey: {
+      main: grey[600],
+    },
+  },
+  typography: {
+    fontFamily: "var(--font-source-sans), sans-serif",
+  },
+});
+
+export default function Providers({ children }) {
+  return (
+    <Provider store={store}>
+      <AppRouterCacheProvider>
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            success: {
+              theme: {
+                primary: "#4aed88",
+              },
+            },
+          }}
+        />
+        <ThemeProvider theme={theme}>{children}</ThemeProvider>
+      </AppRouterCacheProvider>
+    </Provider>
+  );
+}

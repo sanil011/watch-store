@@ -1,10 +1,12 @@
+"use client";
+
 import { Box, Typography, Stack, Button, Tabs, Tab, Grid, Divider } from "@mui/material";
-import { Watches } from '../store/watches';
+import { Watches } from "@/store/watches";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
-import DescriptionTab from "../component/Tab/tab1"
-import InfoTab from "../component/Tab/tab2"
-import Product from "@/component/product";
+import DescriptionTab from "./Tab/tab1"
+import InfoTab from "./Tab/tab2"
+import Product from "./product";
 import { useDispatch, useSelector } from 'react-redux';
 import { cartActions } from "@/store/cartSlice";
 import { favoriteActions } from "@/store/favoriteSlice";
@@ -14,10 +16,9 @@ import toast from 'react-hot-toast';
 import { FaHeart } from "react-icons/fa6";
 import { CiHeart } from "react-icons/ci";
 
-const Detail = () => {
-    const { Detail } = useSelector((state) => state.filter);
-    const item = Detail && Watches[Detail.name]["src"];
-    const item1 = Watches[Detail.name];
+const ProductDetail = ({ name }) => {
+    const item = Watches[name]["src"];
+    const item1 = Watches[name];
     const [nav1, setNav1] = useState(999);
     const [activeTab, setActiveTab] = useState("description");
 
@@ -27,41 +28,40 @@ const Detail = () => {
 
     const { cartValue } = useSelector((state) => state.cart);
     const { favoriteValue } = useSelector((state) => state.favorite);
-    const isInCart = cartValue.indexOf(Detail.name) !== -1;
-    const isInFavorites = favoriteValue.indexOf(Detail.name) !== -1;
+    const isInCart = cartValue.indexOf(name) !== -1;
+    const isInFavorites = favoriteValue.indexOf(name) !== -1;
     const dispatch = useDispatch();
 
  
 
     const handleClickCart = () => {
-        dispatch(cartActions.cart({ name: Detail.name, price: +item1?.price }))
+        dispatch(cartActions.cart({ name: name, price: +item1?.price }))
     }
     const handleRemoveCart = () => {
-        dispatch(cartActions.removeItem({ name: Detail.name, price: +item1?.price }))
+        dispatch(cartActions.removeItem({ name: name, price: +item1?.price }))
     }
     const handleClickFavorite = () => {
-        dispatch(favoriteActions.favorite(Detail))
+        dispatch(favoriteActions.favorite({ name }))
     }
 
     const handleRemoveFavorite = () => {
-        console.log(Detail)
-        dispatch(favoriteActions.removeItem(Detail))
+        dispatch(favoriteActions.removeItem({ name }))
     }
     return (
         <div >
             <Grid container >
-                <Grid item xs={12} sm={6} md={6}>
+                <Grid size={{ xs: 12, sm: 6, md: 6 }}>
                     <div style={{ width: "60%", height: "calc(100vh - 150px)", position: "relative", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                         {item && item?.map((db, idx) => (
                             <div key={idx} style={{ width: "35%", height: "100px", marginBottom: "20px", display: "flex", justifyContent: "center", alignItems: "center" }}>
-                                <img src={db} onMouseOver={() => setNav1(idx)} value={idx} style={{ width: "80%", height: "100%", objectFit: "contain" }} />
-                                <img src={db} style={{ display: `${nav1 === 999 ? "flex" : nav1 === idx ? "flex" : "none"}`, top: "0", left: "35%", width: "100%", position: "absolute", height: "100%", objectFit: "cover" }} />
+                                <img src={db} alt={`${name} thumbnail ${idx + 1}`} onMouseOver={() => setNav1(idx)} value={idx} style={{ width: "80%", height: "100%", objectFit: "contain" }} />
+                                <img src={db} alt={`${name} view ${idx + 1}`} style={{ display: `${nav1 === 999 ? "flex" : nav1 === idx ? "flex" : "none"}`, top: "0", left: "35%", width: "100%", position: "absolute", height: "100%", objectFit: "cover" }} />
                             </div>
                         ))}
                     </div>
                 </Grid>
-                <Grid item xs={12} sm={6} md={6} mt={14} p={2}>
-                    <Typography variant="h4" my={1} fontWeight={600}>{Detail.name}</Typography>
+                <Grid size={{ xs: 12, sm: 6, md: 6 }} mt={14} p={2}>
+                    <Typography variant="h4" my={1} fontWeight={600}>{name}</Typography>
                     <Typography variant="h6" my={1} fontWeight={600} color="primary.main">{item1?.price} ₹</Typography>
                     <Typography fontWeight={600} my={1} color="grey.main">SKU: N/A</Typography>
                     <Typography display={"flex"} my={1} fontWeight={600} color="grey.main">CATEGORIES: {item1?.categories?.map((db, idx) => <Typography key={idx} fontWeight={600} color="grey.main" display={"flex"} >&nbsp;{db}</Typography>)}</Typography>
@@ -149,14 +149,14 @@ const Detail = () => {
             {activeTab === "description" && <DescriptionTab />}
             {activeTab === "info" && (
                 <InfoTab
-                    brand={Watches[Detail.name]["brand"]}
-                    manufacturer={Watches[Detail.name]["Manufacturer"]}
-                    display={Watches[Detail.name]["Display"]}
-                    color={Watches[Detail.name]["color"]}
-                    strapMaterial={Watches[Detail.name]["Strap Material"]}
-                    waterResistance={Watches[Detail.name]["Water Resistance"]}
-                    movement={Watches[Detail.name]["Movement"]}
-                    alarmClock={Watches[Detail.name]["Alarm Clock"]}
+                    brand={Watches[name]["brand"]}
+                    manufacturer={Watches[name]["Manufacturer"]}
+                    display={Watches[name]["Display"]}
+                    color={Watches[name]["color"]}
+                    strapMaterial={Watches[name]["Strap Material"]}
+                    waterResistance={Watches[name]["Water Resistance"]}
+                    movement={Watches[name]["Movement"]}
+                    alarmClock={Watches[name]["Alarm Clock"]}
                 />
             )}
             {/* {activeTab === "reviews" && <ReviewsTab name={item.toLowerCase()} />}  */}
@@ -167,16 +167,16 @@ const Detail = () => {
                 </Typography>
 
                 <Grid container>
-                    <Grid item xs={12} sm={6} md={3}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <Product name="THE RUNWELL SPORT CHRONO SILVER" />
                     </Grid>
-                    <Grid item xs={12} sm={6} md={3}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <Product name={"DAPPER ROUND ANALOG"} />
                     </Grid>
-                    <Grid item xs={12} sm={6} md={3}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <Product name={"ROUND ANALOG WHITE & BEE DIAL LADIES"} />
                     </Grid>
-                    <Grid item xs={12} sm={6} md={3}>
+                    <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                         <Product name={"ROUND ANALOG WHITE DIAL LADIES"} />
                     </Grid>
                 </Grid>
@@ -186,4 +186,4 @@ const Detail = () => {
     )
 }
 
-export default Detail
+export default ProductDetail

@@ -1,14 +1,14 @@
 import React from 'react'
 import Image from 'next/image';
-import About1 from "../assets/about-1.jpg";
-import About2 from "../assets/about-2.jpg";
+import About1 from "@/assets/about-1.jpg";
+import About2 from "@/assets/about-2.jpg";
 import { Typography, List, Grid, Box, ListItem, ListItemText } from "@mui/material";
 import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 
 const About = () => {
     return (
         <Grid container p={1} gap={{ xs: 1, sm: 0, md: 0 }} sx={{ justifyContent: "space-between", }}>
-            <Grid item xs={12} sm={12} md={6} flexDirection={"column"} rowGap={5}>
+            <Grid size={{ xs: 12, sm: 12, md: 6 }} flexDirection={"column"} rowGap={5}>
                 <div style={{ overflow: "hidden", paddingRight: "10px", textAlign: "center" }}>
                     <Image src={About1} sx={{
                         width: "100%",
@@ -126,7 +126,7 @@ const About = () => {
                     </ListItem>
                 </List>
             </Grid>
-            <Grid item xs={12} sm={12} md={6} position={"relative"} >
+            <Grid size={{ xs: 12, sm: 12, md: 6 }} position={"relative"} >
                 <div style={{ position: "relative", minHeight: "400px", overflow: "hidden", textAlign: "center" }}>
                     <Image src={About2} sx={{
                         maxWidth: "100%",

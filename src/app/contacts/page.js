@@ -31,7 +31,7 @@ const Contacts = () => {
             </Stack>
 
             <Grid container >
-                <Grid item xs={12} sm={6} sx={{ paddingTop: "1.5em" }}>
+                <Grid size={{ xs: 12, sm: 6 }} sx={{ paddingTop: "1.5em" }}>
                     <Stack direction={"column"} gap={3} mx={4}>
                         <TextField label="Name"
                             size="small"
@@ -47,7 +47,7 @@ const Contacts = () => {
                             placeholder="Please Enter Your Email" required />
                     </Stack>
                 </Grid>
-                <Grid item xs={12} sm={6} m={{ xs: 1, sm: 0 }}>
+                <Grid size={{ xs: 12, sm: 6 }} m={{ xs: 1, sm: 0 }}>
                     <label htmlFor="review" style={{ fontSize: "0.9rem" }}>
                         Message *
                     </label>

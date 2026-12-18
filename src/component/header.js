@@ -1,3 +1,5 @@
+"use client";
+
 import { Typography, Stack, Divider, Grid, Box, IconButton, Backdrop, TextField } from "@mui/material";
 import Link from "next/link";
 import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
@@ -8,7 +10,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import LocalMallIcon from '@mui/icons-material/LocalMall';
 import MenuIcon from "@mui/icons-material/Menu";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import CloseIcon from "@mui/icons-material/Close";
@@ -21,7 +23,7 @@ const Header = () => {
     const [isSearching, setIsSearching] = useState(false);
     const { cartValue } = useSelector((state) => state.cart)
     const { favoriteValue } = useSelector((state) => state.favorite)
-    const router = useRouter();
+    const pathname = usePathname();
     const [sideBar, setSideBar] = useState({
         open: false,
         side: "left",
@@ -47,7 +49,7 @@ const Header = () => {
             }}>
                 <Grid container width={"100%"}  justifyContent={"space-between"} borderBottom={{sm:"1px solid grey",md:"none"}}>
                     
-                    <Grid item
+                    <Grid
                         display={{ xs: "none", md: "flex", }} 
                         width={{md:"20%",sm:"18%"}}
                             sx={{ alignItems: "center" }}
@@ -56,26 +58,26 @@ const Header = () => {
                                 spacing={1}
                                 sx={{ fontWeight: 'medium', flexWrap: "wrap",padding:"0 .3em" }}>
                                 <Link href="/" color="grey.main" style={{ textDecoration: "none" }} >
-                                    <Typography color={router.pathname == "/" ? "primary.main" : "grey.main"} fontWeight={600}
+                                    <Typography color={pathname == "/" ? "primary.main" : "grey.main"} fontWeight={600}
                                         fontSize={12}>HOME</Typography>
                                 </Link>
                             <Link href="/about" style={{ textDecoration: "none" }} >
-                                    <Typography color={router.pathname == "/about" ? "primary.main" : "grey.main"} fontWeight={600}
+                                    <Typography color={pathname == "/about" ? "primary.main" : "grey.main"} fontWeight={600}
                                         fontSize={12}>ABOUT</Typography>
                                 </Link>
                             <Link href="/delivery" style={{ textDecoration: "none" }}>
-                                    <Typography color={router.pathname == "/delivery" ? "primary.main" : "grey.main"} fontWeight={600}
+                                    <Typography color={pathname == "/delivery" ? "primary.main" : "grey.main"} fontWeight={600}
                                         fontSize={12}>DELIVERY</Typography>
                                 </Link>
                             <Link href="/contacts" style={{ textDecoration: "none" }}>
-                                    <Typography color={router.pathname == "/contacts" ? "primary.main" : "grey.main"} fontWeight={600}
+                                    <Typography color={pathname == "/contacts" ? "primary.main" : "grey.main"} fontWeight={600}
                                         fontSize={12}>CONTACTS</Typography>
                                 </Link>
                             </Stack>
                         </Grid>
 
                   
-                    <Grid item display={{ md: "none" }}
+                    <Grid display={{ md: "none" }}
                         sx={{  borderRight: "1px solid grey", width: "10%" }}>
                             <IconButton
                                 sx={{}}
@@ -94,7 +96,7 @@ const Header = () => {
                         </Grid>
                     
 
-                    <Grid item
+                    <Grid
                         width={{ md: "65%", sm: "60%", xs: "90%" }}
                         // borderBottom={{ md: "none", xs:"1px solid grey"}}
                         sx={{ alignItems: "center" }}
@@ -154,7 +156,7 @@ const Header = () => {
 
                     </Grid>
 
-                    <Grid item
+                    <Grid
                         display={{ xs: "none",sm:"flex" }}
                         width={{ md: "15%", xs: "30%", sm: "30%" }}
                         borderLeft={{ sm: "1px solid grey", md: "none" }}
@@ -293,8 +295,7 @@ const Header = () => {
 
             <div style={{ borderBottom: "1.3px solid grey" }}>
                 <Grid container>
-                    <Grid item
-                        md={2}
+                    <Grid size={{ md: 2 }}
                         width={{ xs: "30%", sm: "8%"}}
                         padding={{ xs:"4px 0",sm:"0"}}
                         sx={{
@@ -314,7 +315,7 @@ const Header = () => {
                             }} />
                     </Grid>
 
-                    <Grid item md={6} width={{ xs: "70%"}} padding={{ xs: "4px 0", sm: "0" }} sx={{ display: "flex", justifyContent: "center", alignContent: "center" }}>
+                    <Grid size={{ md: 6 }} width={{ xs: "70%"}} padding={{ xs: "4px 0", sm: "0" }} sx={{ display: "flex", justifyContent: "center", alignContent: "center" }}>
                         <Stack direction="row" spacing={2}
                         >
                             <Link href='/shop' style={{ textDecoration: "none" }}>
@@ -334,7 +335,7 @@ const Header = () => {
                             </Link>
                         </Stack>
                     </Grid>
-                    <Grid item md={2} display={{ sm: "flex", xs: "none" }} justifyContent={"space-evenly"}
+                    <Grid size={{ md: 2 }} display={{ sm: "flex", xs: "none" }} justifyContent={"space-evenly"}
                         width={{  sm: "12%" }} >
                         <Link href="/favorite" style={{ textDecoration: "none" }}>
                             <Box sx={{ display: "flex", justifyContent: "space-evenly" }}>
@@ -367,7 +368,7 @@ const Header = () => {
                         </Link>
                     </Grid>
 
-                    <Grid item md={2} display={{xs:"none",sm:"flex"}}  onClick={() =>
+                    <Grid size={{ md: 2 }} display={{xs:"none",sm:"flex"}}  onClick={() =>
                         setSideBar(
                             (prev) =>
                             (prev = {
@@ -389,7 +390,7 @@ const Header = () => {
 
                     
                         <Box display={{sm:"none"}}  justifyContent={"space-around"} sx={{ width: "100%", borderTop: "1px solid grey", }} >
-                            <Box item sx={{ display: "flex", justifyContent: "space-evenly", padding: "4px 0" }}>
+                            <Box sx={{ display: "flex", justifyContent: "space-evenly", padding: "4px 0" }}>
                                 <Link href="/favorite" >
                                     <Box sx={{ display: "flex", justifyContent: "space-evenly", alignItems: "center" }}>
                                         <Box color={"grey.main"} sx={{ margin: "0 10px" }}>
@@ -412,7 +413,7 @@ const Header = () => {
                                     padding: ".3px",
                                     marginRight: "0px"
                                 }} />
-                            <Box item onClick={() =>
+                            <Box onClick={() =>
                                 setSideBar(
                                     (prev) =>
                                     (prev = {

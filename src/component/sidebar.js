@@ -1,3 +1,5 @@
+"use client";
+
 import {
     Drawer,
     ListItem,
@@ -10,7 +12,7 @@ import {
     ListItemIcon,
     Stack,
 } from "@mui/material";
-import { useRouter } from "next/router";
+import { usePathname } from "next/navigation";
 import { Watches } from "@/store/watches";
 import CloseIcon from "@mui/icons-material/Close";
 import { useSelector, useDispatch } from "react-redux";
@@ -23,7 +25,7 @@ import { cartActions } from "@/store/cartSlice";
 const Sidebar = ({ open, close, anchor }) => {
     const { cartValue, totalPrice } = useSelector((state) => state.cart);
     const dispatch = useDispatch();
-    const router = useRouter();
+    const pathname = usePathname();
     return (
         <Drawer open={open} onClose={close} anchor={anchor}>
             <Box>
@@ -42,7 +44,7 @@ const Sidebar = ({ open, close, anchor }) => {
                                     >
                                         <Typography
                                             variant="subtitle2"
-                                            color={router.pathname == "/" ? "primary.main" : "grey.main"}
+                                            color={pathname == "/" ? "primary.main" : "grey.main"}
                                             fontSize={12}
                                         >
                                             {text}
@@ -90,6 +92,7 @@ const Sidebar = ({ open, close, anchor }) => {
                                                     <Box width={"80px"}>
                                                         <img
                                                             src={Watches[db]["src"][0]}
+                                                            alt={db}
                                                             style={{
                                                                 maxWidth: "100%",
                                                             }}

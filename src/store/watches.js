@@ -1,5 +1,6 @@
 export const Watches = {
     "BOLD ROUND ANALOG GUNMETAL DIAL": {
+        slug: "bold-round-analog-gunmetal-dial",
         price: "500.00",
         categories: ["FOR HER", "FOR HIM", "ROLEX"],
         tags: ["DIGITAL", "SPORT"],
@@ -18,6 +19,7 @@ export const Watches = {
         ],
     },
     "DAPPER ROUND ANALOG": {
+        slug: "dapper-round-analog",
         price: "87.00",
         categories: ["FOR HER", "FOR HIM", "ROLEX"],
         tags: ["LADIES", "SALE"],
@@ -33,6 +35,7 @@ export const Watches = {
         ],
     },
     "ROUND ANALOG WHITE & BEE DIAL LADIES": {
+        slug: "round-analog-white-bee-dial-ladies",
         price: "75.00",
         categories: ["FOR HER", "FOR HIM", "FOR KIDS", "ROLEX"],
         tags: ["GOLD", "WATCH"],
@@ -50,6 +53,7 @@ export const Watches = {
         ],
     },
     "ROUND ANALOG WHITE DIAL LADIES": {
+        slug: "round-analog-white-dial-ladies",
         price: "80.00",
         categories: ["FOR HER", "FOR HIM", "ROLEX", "SMART WATCHS"],
         tags: ["DIGITAL", "GOLD"],
@@ -68,6 +72,7 @@ export const Watches = {
         ],
     },
     "THE RUNWELL SPORT CHRONO": {
+        slug: "the-runwell-sport-chrono",
         price: "190.00",
         categories: ["FOR HER", "FOR HIM", "FOR KIDS"],
         tags: ["ANALOG", "DIGITAL", "NEW"],
@@ -85,6 +90,7 @@ export const Watches = {
         "Alarm Clock": "yes",
     },
     "TATUM ROUND ANALOG BLUE DIAL LADIES": {
+        slug: "tatum-round-analog-blue-dial-ladies",
         price: "87.00",
         categories: ["FOR HER", "FOR HIM", "ROLEX"],
         tags: ["NEW", "WATCH"],
@@ -102,6 +108,7 @@ export const Watches = {
         "Alarm Clock": "yes",
     },
     "THE RUNWELL SPORT CHRONO SILVER": {
+        slug: "the-runwell-sport-chrono-silver",
         price: "240.00",
         categories: ["FOR HIM", "ROLEX", "SMART WATCHES"],
         tags: ["NEW", "WATCH"],
@@ -119,6 +126,7 @@ export const Watches = {
         ],
     },
     "THE BEDROCK CHRONO": {
+        slug: "the-bedrock-chrono",
         price: "122.00",
         categories: ["FOR HIM", "FOR KIDS", "ROLEX"],
         tags: ["LEATHER", "WATCH"],
@@ -135,6 +143,7 @@ export const Watches = {
         ],
     },
     "THE CANFIELD SPORT": {
+        slug: "the-canfield-sport",
         price: "454.00",
         categories: ["FOR HER", "FOR HIM", "FOR KIDS", "SMART WATCHES"],
         tags: ["ANALOG", "SPORT"],
@@ -151,6 +160,7 @@ export const Watches = {
         ],
     },
     "THE LAKE MICHIGAN MONSTER": {
+        slug: "the-lake-michigan-monster",
         price: "188.00",
         categories: ["FOR HIM", "FOR KIDS", "ROLEX", "SMART WATCHES"],
         tags: ["ANALOG", "NEW"],
@@ -167,6 +177,7 @@ export const Watches = {
         ],
     },
     "THE LAKE MICHIGAN MONSTER BLACK": {
+        slug: "the-lake-michigan-monster-black",
         price: "170.00",
         categories: ["FOR HER", "FOR HIM", "FOR KIDS", "ROLEX", "SMART WATCHES"],
         tags: ["DIGITAL", "SALE"],
@@ -182,6 +193,7 @@ export const Watches = {
         ],
     },
     "THE RUNWELL SPORT": {
+        slug: "the-runwell-sport",
         price: "365.00",
         categories: ["FOR HER", "FOR HIM", "FOR KIDS", "ROLEX", "SMART WATCHES"],
         tags: ["LEATHER", "NEW", "SALE", "WATCH"],
@@ -197,4 +209,9 @@ export const Watches = {
             "https://ld-wp73.template-help.com/woostroid2/skins/watchstore/wp-content/uploads/2019/06/THE-RUNWELL-SPORT-CHRONO.jpg",
         ],
     },
+};
+
+export const getWatchBySlug = (slug) => {
+    const name = Object.keys(Watches).find((key) => Watches[key].slug === slug);
+    return name ? { name, ...Watches[name] } : null;
 };

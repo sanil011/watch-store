@@ -1,3 +1,5 @@
+"use client";
+
 import { grey } from "@mui/material/colors";
 import {
     Paper,
@@ -22,11 +24,11 @@ import PriorityHighIcon from "@mui/icons-material/PriorityHigh";
 import { useSelector, useDispatch } from "react-redux";
 import { useState, useEffect, Fragment } from "react";
 import { Watches } from "@/store/watches";
-import PaypalIcon from "../component/Cart/PaypalIcon";
-import MasterCardIcon from "../component/Cart/MasterCradIcon";
-import VisAIcon from "../component/Cart/VisaIcon";
+import PaypalIcon from "@/component/Cart/PaypalIcon";
+import MasterCardIcon from "@/component/Cart/MasterCradIcon";
+import VisAIcon from "@/component/Cart/VisaIcon";
 import { cartActions } from "@/store/cartSlice";
-import AmericanExpressIcon from "../component/Cart/AmericanExpressIcon";
+import AmericanExpressIcon from "@/component/Cart/AmericanExpressIcon";
 import ArrowRightAltIcon from "@mui/icons-material/ArrowRightAlt";
 
 const Cart = () => {
@@ -69,7 +71,7 @@ const Cart = () => {
 
                 {!!cartValue.length && (
                     <Grid container justifyContent={"space-between"} >
-                        <Grid item xs={12} sm={12} md={8}>
+                        <Grid size={{ xs: 12, sm: 12, md: 8 }}>
                             <Stack flex={1}
                                 rowGap={"1rem"}>
                                 <Typography
@@ -247,8 +249,7 @@ const Cart = () => {
                                 ))}
                             </Stack>
                         </Grid>
-                        <Grid item
-                            xs={12} sm={12} md={4}
+                        <Grid size={{ xs: 12, sm: 12, md: 4 }}
                             // width={{
                             //     md: "35%",
                             //     xs: "100%",

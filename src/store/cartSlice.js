@@ -11,7 +11,6 @@ export const cartSlice = createSlice({
             if (state.cartValue.indexOf(action.payload.name) === -1) {
                 state.cartValue.push(action.payload.name);
             }
-            console.log(state.cartValue)
         },
         removeItem: (state, action) => {
             const value = state.cartValue;

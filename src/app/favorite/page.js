@@ -1,3 +1,5 @@
+"use client";
+
 import {
     Typography,
     Button,
@@ -38,7 +40,7 @@ const Favorite = () => {
                     No products were added to the wishlist.
                 </Typography> :
                     favoriteValue.map((db, idx) => (
-                        <Grid key={idx} xs={12} sm={6} md={3} p={1}>
+                        <Grid size={{ xs: 12, sm: 6, md: 3 }} key={idx} p={1}>
                             <Card
                                 sx={{
                                     "&:hover": {
@@ -115,7 +117,7 @@ const Favorite = () => {
                                             },
                                         }}
                                         onClick={() =>
-                                        { dispatch(favoriteActions.removeItem(db)); console.log(db)}
+                                        { dispatch(favoriteActions.removeItem(db));}
                                         }
                                     >
                                         <CloseIcon

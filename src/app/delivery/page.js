@@ -12,7 +12,7 @@ const Delivery = () => {
                 </Typography>
             </div>
             <Grid container sx={{ padding: "0 3em", marginBottom: "4em", justifyContent: "space-between" }}>
-                <Grid item xs={12} sm={5} style={{ borderTop: "1.2px solid grey", borderBottom: "1.2px solid grey" }}>
+                <Grid size={{ xs: 12, sm: 5 }} style={{ borderTop: "1.2px solid grey", borderBottom: "1.2px solid grey" }}>
                     <Stack direction={"row"} mt={3} justifyContent={"space-between"}>
                         <Typography fontWeight={600} variant="h6">
                             STANDARD DELIVERY
@@ -52,7 +52,7 @@ const Delivery = () => {
                 </Grid>
 
 
-                <Grid item xs={12} sm={5} sx={{ borderTop: "1.2px solid grey", borderBottom: "1.2px solid grey" }}>
+                <Grid size={{ xs: 12, sm: 5 }} sx={{ borderTop: "1.2px solid grey", borderBottom: "1.2px solid grey" }}>
                     <Stack direction={"row"} mt={3} justifyContent={"space-between"}>
                         <Typography fontWeight={600} variant="h6">
                             EXPRESS DELIVERY

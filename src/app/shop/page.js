@@ -1,3 +1,5 @@
+"use client";
+
 import { Typography, Grid, Box } from "@mui/material";
 import { useSelector, useDispatch } from 'react-redux';
 import Product from "@/component/product";
@@ -10,7 +12,6 @@ import { useEffect, useState } from "react"
 const Shop = () => {
     const { watches } = useSelector((state) => state.filter);
     const dispatch = useDispatch();
-    console.log(watches)
     const [filters, setFilters] = useState({
         BRAND: [],
         PRICE: [],
@@ -78,7 +79,7 @@ const Shop = () => {
 
                 <Grid container>
                     {watches.map((db, idx) => (
-                        <Grid key={idx} item xs={12} sm={6} md={4}>
+                        <Grid size={{ xs: 12, sm: 6, md: 4 }} key={idx}>
                             <Product name={db} />
                         </Grid>
                     ))}

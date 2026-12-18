@@ -1,3 +1,5 @@
+"use client";
+
 import { Slider, Typography, Button, Stack } from "@mui/material";
 import { useState, useEffect } from "react";
 import { grey } from "@mui/material/colors";

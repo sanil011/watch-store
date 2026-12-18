@@ -1,10 +1,11 @@
+"use client";
+
 import { Typography, Button, Box, keyframes } from "@mui/material";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import FavoriteBorderOutlinedIcon from "@mui/icons-material/FavoriteBorderOutlined";
 import { Watches } from "../store/watches";
 import { useState, Fragment } from "react";
-import { filterActions } from "@/store/filterSlice";
-import { useRouter } from 'next/router';
+import Link from "next/link";
 import { useDispatch, useSelector } from 'react-redux';
 import { cartActions } from "@/store/cartSlice";
 import { favoriteActions } from "@/store/favoriteSlice";
@@ -21,13 +22,7 @@ const Product = (name) => {
     const isInCart = cartValue.indexOf(name.name) !== -1;
     const isInFavorites = favoriteValue.indexOf(name.name) !== -1;
     const dispatch = useDispatch();
-    const router = useRouter();
     const [show, setShow] = useState(false)
-    const handleClick = () => {
-        dispatch(filterActions.detail(name));
-        router.push('/detail');
-    }
-
     const handleClickCart = () => {
         dispatch(cartActions.cart({ name: name.name, price: +item?.price }))
     }
@@ -69,12 +64,9 @@ const Product = (name) => {
             onMouseOver={() => setShow(true)}
             onMouseOut={() => setShow(false)}
             style={{ display: "flex", flexDirection: "column", width: "100%", padding: "5px 0 15px 0", alignItems: "center", position: "relative", border: ".2px solid grey", cursor: "pointer" }}>
-            <img
-                src={item?.src[0]}
-                alt=""
-                width={"80%"}
-                onClick={() => handleClick()}
-            />
+            <Link href={`/product/${item.slug}`} style={{ width: "80%" }}>
+                <img src={item?.src[0]} alt="" width={"100%"} />
+            </Link>
 
             {!show && <Typography variant='body2'
                 color={"secondary.main"}
