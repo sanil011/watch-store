@@ -1,19 +1,19 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-const initialState = { favoriteValue: [] }
+const initialState = { ids: [] }
 
 export const favoriteSlice = createSlice({
     name: "favorite",
     initialState,
     reducers: {
-        favorite: (state, action) => {
-            state.favoriteValue = [...state.favoriteValue, action.payload.name]
+        addItem: (state, action) => {
+            if (!state.ids.includes(action.payload)) {
+                state.ids.push(action.payload);
+            }
         },
         removeItem: (state, action) => {
-            const value = state.favoriteValue;
-            const data = value.filter((dt) => dt != action.payload.name)
-            state.favoriteValue = data;
-        }
+            state.ids = state.ids.filter((id) => id !== action.payload);
+        },
     }
 })
 export default favoriteSlice.reducer

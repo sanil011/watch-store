@@ -1,3 +1,5 @@
+"use client";
+
 import { Swiper, SwiperSlide } from 'swiper/react';
 import Image from 'next/image'
 import { Typography, Box, Button } from "@mui/material";
@@ -7,7 +9,7 @@ import Pic2 from "../assets/slide-2.jpg"
 import Pic3 from "../assets/slide-3.jpg"
 import { useState } from 'react'
 import { keyframes } from "@emotion/react";
-import { Pagination, A11y, Autoplay } from 'swiper';
+import { Pagination, A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -31,7 +33,6 @@ const Swipers = () => {
             }}
             modules={[Pagination, A11y, Autoplay]}
             pagination={{ clickable: true }}
-            onSwiper={(swiper) => console.log(swiper)}
             onSlideChange={() => setCurrentSlide(currentSlide)}
             slidesPerView={1}>
             <SwiperSlide>
@@ -104,7 +105,7 @@ const Swipers = () => {
                             SHOP NOW
                         </Button>
                     </Box>
-                    <Image src={Pic1} fill />
+                    <Image src={Pic1} alt="Watch collection slide 1" fill />
                     {/* <img src={Pic1} alt="" /> */}
 
                 </Box>
@@ -170,7 +171,7 @@ const Swipers = () => {
                             SHOP NOW
                         </Button>
                     </Box>
-                    <Image src={Pic2} fill />
+                    <Image src={Pic2} alt="Watch collection slide 2" fill />
                 </Box>
             </SwiperSlide>
             <SwiperSlide>
@@ -232,7 +233,7 @@ const Swipers = () => {
                             SHOP NOW
                         </Button>
                     </Box>
-                    <Image src={Pic3} fill />
+                    <Image src={Pic3} alt="Watch collection slide 3" fill />
                 </Box>
             </SwiperSlide>
         </Swiper>

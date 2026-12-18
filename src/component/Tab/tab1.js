@@ -21,10 +21,10 @@ const Tab1 = () => {
         <Fragment>
 
             <Grid container sx={{ minHeight: "calc(100vh - 200px)", border: "1px solid grey" }}>
-                <Grid item xs={12} sm={6} md={6} minHeight={"400px"} position={"relative"} sx={{ borderRight: "1px solid grey" }}>
+                <Grid size={{ xs: 12, sm: 6, md: 6 }} minHeight={"400px"} position={"relative"} sx={{ borderRight: "1px solid grey" }}>
                     <Image src={Left} alt="" fill />
                 </Grid>
-                <Grid item xs={12} sm={6} md={6} sx={{
+                <Grid size={{ xs: 12, sm: 6, md: 6 }} sx={{
                     margin: "auto 0", paddingLeft: "1em"
                 }}>
                     <Stack spacing={2}>
@@ -213,7 +213,7 @@ const Tab1 = () => {
                 sx={{
                     minHeight: "calc(100vh - 200px)", borderBottom: "1px solid grey"
                 }} >
-                <Grid item xs={12} sm={6} md={6} sx={{
+                <Grid size={{ xs: 12, sm: 6, md: 6 }} sx={{
                     margin: "auto 0", paddingLeft: "1em", paddingBottom: "1em",
                 }}>
                     <Typography variant="subtitle1" color="secondary.main" fontWeight={700}>
@@ -249,7 +249,7 @@ const Tab1 = () => {
                     </Stack>
                 </Grid>
 
-                <Grid item xs={12} sm={6} md={6} minHeight={"400px"} position={"relative"} sx={{ borderLeft: "1px solid grey" }}>
+                <Grid size={{ xs: 12, sm: 6, md: 6 }} minHeight={"400px"} position={"relative"} sx={{ borderLeft: "1px solid grey" }}>
                     <Image src={Right} alt="" fill />
                 </Grid>
             </Grid>

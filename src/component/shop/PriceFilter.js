@@ -1,44 +1,37 @@
-import { Slider, Typography, Button, Stack } from "@mui/material";
-import { useState, useEffect } from "react";
-import { grey } from "@mui/material/colors";
+"use client";
+
+import { useState } from "react";
+import { Box, Button, Slider, Typography } from "@mui/material";
+
+const MIN_PRICE = 75;
+const MAX_PRICE = 500;
 
 const PriceFilter = ({ onChange }) => {
-    const [filters, setFilters] = useState([75, 500]);
-    const handleChange = (event, newValue) => {
-        setFilters(newValue);
-    };
-    const onClickHandler = () => {
-        onChange(filters);
-    };
+    const [range, setRange] = useState([MIN_PRICE, MAX_PRICE]);
 
     return (
-        <Stack py={4}
-            px={2} style={{ backgroundColor: grey[100], marginTop: "1em" }}>
-            <Typography fontWeight={600} color={"#000000"}>PRICE</Typography>
-            <Slider
-                getAriaLabel={() => "Price range"}
-                value={filters}
-                onChange={handleChange}
-                min={75}
-                max={500}
-                valueLabelDisplay="auto"
-            />
-            <Typography color={"grey.main"} variant={"body2"} textAlign={"center"}>
-                {filters.join(" - ")}
+        <Box>
+            <Typography variant="subtitle2" fontWeight={700} color="secondary.main">
+                PRICE
             </Typography>
-            <Button
-                disableRipple
-                variant={"outlined"}
-                sx={{
-                    width: "90%",
-                    marginTop: "1em"
-                }}
-                onClick={onClickHandler}
-            >
-                FILTER
+            <Box px={1}>
+                <Slider
+                    getAriaLabel={() => "Price range"}
+                    value={range}
+                    onChange={(event, newValue) => setRange(newValue)}
+                    min={MIN_PRICE}
+                    max={MAX_PRICE}
+                    valueLabelDisplay="auto"
+                />
+            </Box>
+            <Typography color="grey.main" variant="body2" fontWeight={600} mb={1.5}>
+                ₹{range[0]} - ₹{range[1]}
+            </Typography>
+            <Button fullWidth variant="outlined" onClick={() => onChange(range)}>
+                APPLY PRICE
             </Button>
-        </Stack>
-    )
-}
+        </Box>
+    );
+};
 
-export default PriceFilter
+export default PriceFilter;

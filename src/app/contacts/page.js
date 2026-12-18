@@ -13,7 +13,7 @@ import { grey } from "@mui/material/colors";
 const Contacts = () => {
     return (
         <>
-            <Stack my={8}>
+            <Stack my={8} px={2}>
                 <Typography
                     variant="h4"
                     color={"secondary.main"}
@@ -25,13 +25,13 @@ const Contacts = () => {
                 </Typography>
                 <Typography color="grey.main" fontWeight={600} textAlign={"center"}>
                     We&lsquo;re happy to answer any questions you have or provide you with an
-                    estimate. Just <br /> send us a message in the form below with any
+                    estimate. Just <Box component="br" display={{ xs: "none", sm: "inline" }} /> send us a message in the form below with any
                     questions.
                 </Typography>
             </Stack>
 
-            <Grid container >
-                <Grid item xs={12} sm={6} sx={{ paddingTop: "1.5em" }}>
+            <Grid container pb={6}>
+                <Grid size={{ xs: 12, sm: 6 }} sx={{ paddingTop: "1.5em" }}>
                     <Stack direction={"column"} gap={3} mx={4}>
                         <TextField label="Name"
                             size="small"
@@ -40,14 +40,14 @@ const Contacts = () => {
                         <TextField label="Email"
                             size="small"
                             variant="outlined"
-                            placeholder="Please Enter Your Phone Number" required />
+                            placeholder="Please Enter Your Email" required />
                         <TextField label="Phone"
                             size="small"
                             variant="outlined"
-                            placeholder="Please Enter Your Email" required />
+                            placeholder="Please Enter Your Phone Number" required />
                     </Stack>
                 </Grid>
-                <Grid item xs={12} sm={6} m={{ xs: 1, sm: 0 }}>
+                <Grid size={{ xs: 12, sm: 6 }} mx={{ xs: 4, sm: 0 }} mt={{ xs: 3, sm: 0 }} pr={{ xs: 0, sm: 4 }}>
                     <label htmlFor="review" style={{ fontSize: "0.9rem" }}>
                         Message *
                     </label>

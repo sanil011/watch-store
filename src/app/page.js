@@ -1,17 +1,17 @@
 // import { useState, useEffect } from "react"
 import Image from 'next/image'
 import { Typography, Divider, Box, Stack, Button, Grid } from "@mui/material";
-import Swiper from "../component/swiper";
-import Product from "../component/product";
-import brand1 from "../assets/brand-logo-1.jpg";
-import brand2 from "../assets/brand-logo-2.jpg";
-import brand3 from "../assets/brand-logo-3.jpg";
-import brand4 from "../assets/brand-logo-4.jpg";
-import brand5 from "../assets/brand-logo-5.jpg";
-import brand6 from "../assets/brand-logo-6.jpg";
-import brand7 from "../assets/Rectangle.jpg";
-import Her from "../assets/for-her.jpg";
-import Him from "../assets/for-him.jpg";
+import Swiper from "@/component/swiper";
+import Product from "@/component/product";
+import brand1 from "@/assets/brand-logo-1.jpg";
+import brand2 from "@/assets/brand-logo-2.jpg";
+import brand3 from "@/assets/brand-logo-3.jpg";
+import brand4 from "@/assets/brand-logo-4.jpg";
+import brand5 from "@/assets/brand-logo-5.jpg";
+import brand6 from "@/assets/brand-logo-6.jpg";
+import brand7 from "@/assets/Rectangle.jpg";
+import Her from "@/assets/for-her.jpg";
+import Him from "@/assets/for-him.jpg";
 import { grey } from "@mui/material/colors";
 import LocalShippingIcon from '@mui/icons-material/LocalShipping';
 import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
@@ -45,7 +45,7 @@ export default function Home() {
 
 
       <Grid container>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Product name={"BOLD ROUND ANALOG GUNMETAL DIAL"} />
           <Divider
             sx={{
@@ -54,7 +54,7 @@ export default function Home() {
             }}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Product name={"ROUND ANALOG WHITE & BEE DIAL LADIES"} />
           <Divider
             sx={{
@@ -63,7 +63,7 @@ export default function Home() {
             }}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Product name={"ROUND ANALOG WHITE DIAL LADIES"} />
           <Divider
             sx={{
@@ -72,7 +72,7 @@ export default function Home() {
             }}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Product name={"BOLD ROUND ANALOG GUNMETAL DIAL"} />
           <Divider
             sx={{
@@ -140,12 +140,12 @@ export default function Home() {
       <Box>
 
         <Grid container >
-          <Grid item
+          <Grid size={{ md: 6, xs: 12 }}
             sx={{
               borderColor: `${grey[500]} !important`,
             }}
-            md={6}
-            xs={12}
+           
+           
             justifyContent={"center"}
             alignItems={"center"}
             borderTop={1}
@@ -181,12 +181,12 @@ export default function Home() {
           </Grid>
 
 
-          <Grid item
+          <Grid size={{ md: 6, xs: 12 }}
             sx={{
               borderColor: `${grey[500]} !important`,
             }}
-            md={6}
-            xs={12}
+           
+           
             justifyContent={"center"}
             alignItems={"center"}
             borderTop={1}
@@ -226,7 +226,7 @@ export default function Home() {
         {/* SERVICES */}
 
         <Grid container sx={{ backgroundColor: "#212121" }}>
-          <Grid item md={3} sm={6} xs={12} display={"flex"} justifyContent={"center"} alignItems={"center"} sx={{
+          <Grid size={{ md: 3, sm: 6, xs: 12 }} display={"flex"} justifyContent={"center"} alignItems={"center"} sx={{
        color: "#fff",
           }}
             width={{md:"100%",sm:"25%"}}
@@ -242,7 +242,7 @@ export default function Home() {
             </Box>
           </Grid>
 
-          <Grid item md={3} sm={6} xs={12} display={"flex"} justifyContent={"center"} alignItems={"center"} sx={{
+          <Grid size={{ md: 3, sm: 6, xs: 12 }} display={"flex"} justifyContent={"center"} alignItems={"center"} sx={{
             color: "#fff",
           }}
             width={{ md: "100%", sm: "25%" }}
@@ -258,7 +258,7 @@ export default function Home() {
             </Box>
           </Grid>
 
-          <Grid item md={3} sm={6} xs={12} display={"flex"} justifyContent={"center"} alignItems={"center"} sx={{
+          <Grid size={{ md: 3, sm: 6, xs: 12 }} display={"flex"} justifyContent={"center"} alignItems={"center"} sx={{
             color: "#fff",
           }}
             width={{ md: "100%", sm: "25%" }}
@@ -274,7 +274,7 @@ export default function Home() {
             </Box>
           </Grid>
 
-          <Grid item md={3} sm={6} xs={12} display={"flex"} justifyContent={"center"} alignItems={"center"} sx={{
+          <Grid size={{ md: 3, sm: 6, xs: 12 }} display={"flex"} justifyContent={"center"} alignItems={"center"} sx={{
             color: "#fff",
           }}
             width={{ md: "100%", sm: "25%" }}
@@ -311,7 +311,7 @@ export default function Home() {
       />
 
       <Grid container>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Product name={"ROUND ANALOG WHITE & BEE DIAL LADIES"} />
           <Divider
             sx={{
@@ -320,7 +320,7 @@ export default function Home() {
             }}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Product name={"THE RUNWELL SPORT CHRONO"} />
           <Divider
             sx={{
@@ -329,7 +329,7 @@ export default function Home() {
             }}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Product name={"TATUM ROUND ANALOG BLUE DIAL LADIES"} />
           <Divider
             sx={{
@@ -338,7 +338,7 @@ export default function Home() {
             }}
           />
         </Grid>
-        <Grid item xs={12} sm={6} md={3}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <Product name={"BOLD ROUND ANALOG GUNMETAL DIAL"} />
           <Divider
             sx={{

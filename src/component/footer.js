@@ -1,3 +1,5 @@
+"use client";
+
 import { Typography, Box, Button, TextField, Grid } from "@mui/material";
 import { grey } from "@mui/material/colors";
 import FacebookIcon from "@mui/icons-material/Facebook";
@@ -13,11 +15,11 @@ const Footer = () => {
     return (
         <div>
             <Grid container gap={4}   justifyContent={"space-between"} sx={{ backgroundColor: "#F5F5F5",    padding: "4em 1em", borderBottom: "1px solid grey" }}>
-                <Grid item md={3.7} sm={11}>
+                <Grid size={{ md: 3.7, sm: 11 }}>
                     <Typography>BE THE FIRST TO KNOW</Typography>
                     <Typography color={"grey.main"}>Get all the latest information on Events, Sales and Offers.</Typography>
                 </Grid>
-                <Grid item md={3.7} sm={11}>
+                <Grid size={{ md: 3.7, sm: 11 }}>
                     <TextField sx={{ backgroundColor: "#fff", width: "65%",  }} label={"YOUR EMAIL"} />
                     <Button
                         variant="outlined"
@@ -38,7 +40,7 @@ const Footer = () => {
                         SUBSCRIBE
                     </Button>
                 </Grid>
-                <Grid item md={3.7} sm={11} textAlign={{md:"right",sm:"left"}}>
+                <Grid size={{ md: 3.7, sm: 11 }} textAlign={{md:"right",sm:"left"}}>
                     <Button
                         variant="outlined"
                         sx={{
@@ -109,16 +111,9 @@ const Footer = () => {
                 borderColor={grey[500]}
                 py={3}
             >
-                <Grid
-                    item
-                    md={3}
-                    sm={6}
-                    xs={12}
+                <Grid size={{ md: 3, sm: 6, xs: 12 }}
                     container
-                    justifyContent={{
-                        md: "center",
-                        xs: "start",
-                    }}
+                    justifyContent="flex-start"
                     pl={{
                         md: 1,
                         sm: 2,
@@ -137,17 +132,10 @@ const Footer = () => {
                     <Typography color={"grey.main"} variant="body2" fontWeight={600}>lorem@lorem.com</Typography>
 
                 </Grid>
-                <Grid
-                    item
-                    md={3}
-                    sm={6}
-                    xs={12}
+                <Grid size={{ md: 3, sm: 6, xs: 12 }}
                     container
-                    justifyContent={{
-                        md: "center",
-                        xs: "start",
-                    }}
-                    mt={4}
+                    justifyContent="flex-start"
+                    mt={{ xs: 4, md: 0 }}
                     display={"flex"}
                     flexDirection={"column"}
                 >
@@ -157,17 +145,10 @@ const Footer = () => {
                     ))}
                 </Grid>
 
-                <Grid
-                    item
-                    md={3}
-                    sm={6}
-                    xs={12}
+                <Grid size={{ md: 3, sm: 6, xs: 12 }}
                     container
-                    justifyContent={{
-                        md: "center",
-                        xs: "start",
-                    }}
-                    mt={4}
+                    justifyContent="flex-start"
+                    mt={{ xs: 4, md: 0 }}
                     pl={{
                         md: 0,
                         sm: 2,
@@ -182,17 +163,10 @@ const Footer = () => {
                     ))}
                 </Grid>
 
-                <Grid
-                    item
-                    md={3}
-                    sm={6}
-                    xs={12}
+                <Grid size={{ md: 3, sm: 6, xs: 12 }}
                     container
-                    mt={4}
-                    justifyContent={{
-                        md: "center",
-                        xs: "start",
-                    }}
+                    mt={{ xs: 4, md: 0 }}
+                    justifyContent="flex-start"
                     display={"flex"}
                     flexDirection={"column"}
                 >

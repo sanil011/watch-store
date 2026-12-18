@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { Watches } from "./watches";
-const initialState = { watches: Object.keys(Watches), Brands: [], Colors: [], Prices: [], Straps: [], Detail: "" };
+const initialState = { watches: Object.keys(Watches), Brands: [], Colors: [], Prices: [], Straps: [] };
 
 export const filterSlice = createSlice({
     name: "filter",
@@ -14,13 +14,9 @@ export const filterSlice = createSlice({
         },
         price: (state, action) => {
             state.Prices = action.payload
-            console.log(state.Prices, action.payload)
         },
         strap: (state, action) => {
             state.Straps = action.payload
-        },
-        detail: (state, action) => {
-            state.Detail = action.payload
         },
         filter(state, action) {
             let filteredItems = [...initialState.watches];
