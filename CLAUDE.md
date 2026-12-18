@@ -108,6 +108,7 @@ Rules:
 1. In `layout.js`, render `<GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} gtmScriptUrl={...} />` from `@next/third-parties/google`, only when `NEXT_PUBLIC_GTM_ID` is set. `gtmScriptUrl` is `https://<my-vercel-domain>/metrics/`. Put the domain in an env variable `NEXT_PUBLIC_SITE_URL`.
 2. Copy `proxy.ts` from my other project (`gtm-shop`) to the project root as `proxy.js` (convert to JS). It rewrites `/metrics/:path*` to the Google tag gateway and adds geo headers from Vercel. Next 16 uses `proxy`, not `middleware`.
 3. Add `.env.example` with `NEXT_PUBLIC_GTM_ID=` and `NEXT_PUBLIC_SITE_URL=`. Never commit `.env.local`.
+4. `proxy.js` must be in `src/` because the app uses a `src/` folder.
 
 Done when: on the deployed site, `/metrics/healthy` returns 200, and `gtm.js` loads from `/metrics/`.
 

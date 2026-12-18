@@ -21,7 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={sourceSans.variable}>
       {gtmId && (
-        <GoogleTagManager gtmId={gtmId} gtmScriptUrl={siteUrl ? `${siteUrl}/metrics/` : undefined} />
+        <GoogleTagManager gtmId={gtmId} gtmScriptUrl={siteUrl ? `${siteUrl.replace(/\/$/, "")}/metrics/` : undefined} />
       )}
       <body className={sourceSans.className} style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
         <Providers>
