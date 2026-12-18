@@ -1,428 +1,154 @@
 "use client";
 
-import { Typography, Stack, Divider, Grid, Box, IconButton, Backdrop, TextField } from "@mui/material";
 import Link from "next/link";
-import PhoneIphoneIcon from '@mui/icons-material/PhoneIphone';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import SearchIcon from '@mui/icons-material/Search';
-import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
-import LocalMallIcon from '@mui/icons-material/LocalMall';
-import MenuIcon from "@mui/icons-material/Menu";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSelector } from "react-redux";
+import { Badge, Box, IconButton, Stack, Typography } from "@mui/material";
+import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import TwitterIcon from "@mui/icons-material/Twitter";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import SearchIcon from "@mui/icons-material/Search";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
+import LocalMallOutlinedIcon from "@mui/icons-material/LocalMallOutlined";
+import MenuIcon from "@mui/icons-material/Menu";
 import { selectCartCount } from "@/store/cartSlice";
-import CloseIcon from "@mui/icons-material/Close";
-import { grey } from "@mui/material/colors";
 import Sidebar from "./sidebar";
+import SearchOverlay from "./SearchOverlay";
+import CartDrawer from "./Cart/CartDrawer";
+
+const topLinks = [
+    { label: "ABOUT", href: "/about" },
+    { label: "DELIVERY", href: "/delivery" },
+    { label: "CONTACTS", href: "/contacts" },
+];
+
+const mainLinks = [
+    { label: "HOME", href: "/" },
+    { label: "MEN", href: "/shop" },
+    { label: "WOMEN", href: "/shop" },
+    { label: "KIDS", href: "/shop" },
+    { label: "BRANDS", href: "/shop" },
+    { label: "OFFERS", href: "/shop" },
+];
+
 const Header = () => {
-    
-
-   
-    const [isSearching, setIsSearching] = useState(false);
-    const cartCount = useSelector(selectCartCount)
-    const favoriteIds = useSelector((state) => state.favorite.ids)
     const pathname = usePathname();
-    const [sideBar, setSideBar] = useState({
-        open: false,
-        side: "left",
-    });
+    const cartCount = useSelector(selectCartCount);
+    const favoriteCount = useSelector((state) => state.favorite.ids.length);
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [cartOpen, setCartOpen] = useState(false);
+    const [searchOpen, setSearchOpen] = useState(false);
 
-    const sideBarHandler = () =>
-        setSideBar(
-            (prev) =>
-            (prev = {
-                open: false,
-                side: "top",
-            })
-        );
-
-    const handleToggle = () => setIsSearching((prev) => !prev);
-
-  
     return (
-        <div>
-            <div style={{
-                padding: "5px 0",
-                borderBottom: "1.2px solid gray"
-            }}>
-                <Grid container width={"100%"}  justifyContent={"space-between"} borderBottom={{sm:"1px solid grey",md:"none"}}>
-                    
-                    <Grid
-                        display={{ xs: "none", md: "flex", }} 
-                        width={{md:"20%",sm:"18%"}}
-                            sx={{ alignItems: "center" }}
-                        >
-                            <Stack direction="row"
-                                spacing={1}
-                                sx={{ fontWeight: 'medium', flexWrap: "wrap",padding:"0 .3em" }}>
-                                <Link href="/" color="grey.main" style={{ textDecoration: "none" }} >
-                                    <Typography color={pathname == "/" ? "primary.main" : "grey.main"} fontWeight={600}
-                                        fontSize={12}>HOME</Typography>
-                                </Link>
-                            <Link href="/about" style={{ textDecoration: "none" }} >
-                                    <Typography color={pathname == "/about" ? "primary.main" : "grey.main"} fontWeight={600}
-                                        fontSize={12}>ABOUT</Typography>
-                                </Link>
-                            <Link href="/delivery" style={{ textDecoration: "none" }}>
-                                    <Typography color={pathname == "/delivery" ? "primary.main" : "grey.main"} fontWeight={600}
-                                        fontSize={12}>DELIVERY</Typography>
-                                </Link>
-                            <Link href="/contacts" style={{ textDecoration: "none" }}>
-                                    <Typography color={pathname == "/contacts" ? "primary.main" : "grey.main"} fontWeight={600}
-                                        fontSize={12}>CONTACTS</Typography>
-                                </Link>
-                            </Stack>
-                        </Grid>
-
-                  
-                    <Grid display={{ md: "none" }}
-                        sx={{  borderRight: "1px solid grey", width: "10%" }}>
-                            <IconButton
-                                sx={{}}
-                                onClick={() =>
-                                    setSideBar(
-                                        (prev) =>
-                                        (prev = {
-                                            open: true,
-                                            side: "left",
-                                        })
-                                    )
-                                }
+        <Box component="header" sx={{ position: "sticky", top: 0, zIndex: "appBar", bgcolor: "#fff" }}>
+            <Box sx={{ bgcolor: "secondary.main", color: "#fff", display: { xs: "none", md: "block" } }}>
+                <Stack direction="row" justifyContent="space-between" alignItems="center" px={3} py={0.75}>
+                    <Stack direction="row" alignItems="center" gap={0.75}>
+                        <PhoneIphoneIcon sx={{ fontSize: 16 }} />
+                        <Typography variant="caption">+95 8510881234</Typography>
+                    </Stack>
+                    <Stack direction="row" alignItems="center" gap={3}>
+                        {topLinks.map((link) => (
+                            <Typography
+                                key={link.label}
+                                component={Link}
+                                href={link.href}
+                                variant="caption"
+                                fontWeight={600}
+                                sx={{
+                                    color: pathname === link.href ? "primary.light" : "inherit",
+                                    textDecoration: "none",
+                                    "&:hover": { color: "primary.light" },
+                                }}
                             >
-                                <MenuIcon />
-                            </IconButton>
-                        </Grid>
-                    
-
-                    <Grid
-                        width={{ md: "65%", sm: "60%", xs: "90%" }}
-                        // borderBottom={{ md: "none", xs:"1px solid grey"}}
-                        sx={{ alignItems: "center" }}
-                    >
-                        <Stack direction="row" sx={{ alignContent: "center" }} justifyContent={{sm:"space-around",xs:"center",md:"center"}}
-                        >
-                             <Divider 
-                                orientation="vertical"
-                                flexItem
-                                sx={{
-                                    marginRight: "20px",
-                                    bgcolor: "grey.main",
-                                    padding: ".3px",
-                                    display:{xs:"none",md:"block"}
-                                }}
-                            />
-                            <Typography
-                                fontSize={12}
-                                fontWeight={400}
-                                sx={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                }}>
-                                <PhoneIphoneIcon />
-                                +95 8510881234
+                                {link.label}
                             </Typography>
-                       
-                            <Typography
-                                display={{xs:"none",md:"flex"}}
-                                    variant="h6"
-                                    flex={1}
-                                    color="primary.main"
-                                justifyContent={"center"}
-                                    fontWeight={600}
-                                    sx={{
-                                        cursor: "pointer",
-                                    }}
-                                >
-                                    WATCHES E-SHOP
-                                </Typography>
-                    
-                                <Typography display={{xs:"none",sm:"flex"}}>
-                                    Login / Register
-                                </Typography>
-                            <Divider
-                                
-                                orientation="vertical"
-                                flexItem
-                                sx={{
-                                    bgcolor: "grey.main",
-                                    marginLeft: "20px",
-                                    padding: ".3px",
-                                    display: { xs: "none", md: "block" }
-                                }}
-                            />
+                        ))}
+                        <Typography variant="caption">Login / Register</Typography>
+                        <Stack direction="row" gap={1}>
+                            <LinkedInIcon sx={{ fontSize: 18 }} />
+                            <InstagramIcon sx={{ fontSize: 18 }} />
+                            <TwitterIcon sx={{ fontSize: 18 }} />
                         </Stack>
+                    </Stack>
+                </Stack>
+            </Box>
 
-                    </Grid>
-
-                    <Grid
-                        display={{ xs: "none",sm:"flex" }}
-                        width={{ md: "15%", xs: "30%", sm: "30%" }}
-                        borderLeft={{ sm: "1px solid grey", md: "none" }}
-                        sx={{ textAlign: "right" }}
-                        justifyContent={"right"}
-                        // sx={{ width: `${isTablet ? "30%" : "10%"}` }}
+            <Stack
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+                px={{ xs: 1, md: 3 }}
+                height={{ xs: 56, md: 68 }}
+                borderBottom={1}
+                borderColor="divider"
+            >
+                <Stack direction="row" alignItems="center" gap={0.5}>
+                    <IconButton
+                        aria-label="Open menu"
+                        onClick={() => setMenuOpen(true)}
+                        sx={{ display: { md: "none" } }}
                     >
-                        <Box sx={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-evenly",
-                            color: "grey",
-                            flexWrap: "wrap",
-                            fontSize: "0.6rem",
-                            textAlign: "right",
-                            marginRight:"1em"
-                        }} >
-                            GET SOCIAL:
-                            <LinkedInIcon />
-                            <InstagramIcon />
-                            <TwitterIcon />
-                        </Box>
-                    </Grid>
-                </Grid>
-             
-                <Box display={{ xs: "flex", sm: "none" }} justifyContent={"space-around"}
-                    borderBottom={{ xs: "1px solid grey" }}>
-                        <Typography py={2}>
-                            Login / Register
-                        </Typography>
-                        <Divider orientation="vertical" flexItem
-                            sx={{
-                                // color: "grey.main",
-                                padding: ".9px"
-                            }} />
-                        <div style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-evenly",
-                            color: "grey",
-                            flexWrap: "wrap",
-                            fontSize: "0.6rem",
-                            padding: "2em 0"
-                        }}>
-                            GET SOCIAL:
-                            <LinkedInIcon />
-                            <InstagramIcon />
-                            <TwitterIcon />
-                        </div>
-                    </Box>
-               
+                        <MenuIcon />
+                    </IconButton>
                     <Typography
+                        component={Link}
+                        href="/"
                         variant="h6"
                         color="primary.main"
-                        display={{md:"none"}}
-                        textAlign={"center"}
-                        // borderBottom={1}
-                        fontWeight={600}
-                        py={"0.5rem"}
-                        sx={{
-                            cursor: "pointer",
-                        }}
+                        fontWeight={800}
+                        sx={{ textDecoration: "none", letterSpacing: 1.5, whiteSpace: "nowrap" }}
                     >
-                        WATCHES E-SHOP 
+                        WATCHES E-SHOP
                     </Typography>
-            </div>
-            <Backdrop
-                open={isSearching}
-                sx={{
-                    justifyContent: "start",
-                    rowGap: "10rem",
-                    backgroundColor: "#1e2123eb",
-                    zIndex: "tooltip",
-                    flexDirection: "column",
-                    "& .MuiInput-root": {
-                        color: "white.main",
-                    },
-                    "& .MuiInputBase-root.MuiInput-root:before": {
-                        border: "none !important",
-                    },
-                    "& .MuiInputBase-root.MuiInput-root:after": {
-                        border: "none !important",
-                    },
-                }}
-            >
-                <Stack
-                    width={"100%"}
-                    direction="row"
-                    justifyContent="end"
-                    mt={{
-                        md: "2rem",
-                        sm: "3rem",
-                        xs: "1rem",
-                    }}
-                >
-                    <CloseIcon
-                        sx={{
-                            cursor: "pointer",
-                            color: "#fff !important",
-                            fontSize: "2rem !important",
-                            mr: {
-                                md: "8rem",
-                                sm: "3rem",
-                                xs: "1rem",
-                            },
-                        }}
-                        onClick={handleToggle}
-                    />
                 </Stack>
-                <Typography variant={"h4"} color={"#fff"} fontWeight={700} mt={15}>
-                    SEARCH
-                </Typography>
-                <Stack
-                    direction="row"
-                    borderBottom={1}
-                    borderColor={"#fbfbfb !important"}
-                    width={{
-                        md: "60%",
-                        sm: "80%",
-                        xs: "90%",
-                    }}
-                    justifyContent="space-between"
-                >
-                    <TextField
-                        sx={{ width: "100%" }}
-                        color={"white"}
-                        variant="standard"
-                        placeholder="what are you looking for?"
-                    />
-                    <SearchIcon
-                        sx={{ cursor: "pointer", color: "#fff !important" }}
-                    />
-                </Stack>
-            </Backdrop>
 
-
-            <div style={{ borderBottom: "1.3px solid grey" }}>
-                <Grid container>
-                    <Grid
-                        width={{ xs: "30%", sm: "auto" }}
-                        padding={{ xs:"4px 0",sm:"0"}}
-                        sx={{
-                        display: "flex", justifyContent: "space-around",
-                        alignItems: "center", cursor: "pointer", gap: { sm: 1.5 }, pl: { sm: 2 },
-                    }}
-                        onClick={handleToggle}
-                    >
-                        <SearchIcon />
-                        <Typography fontSize={{ xs: "12px", sm: "16px" }} fontWeight={{xs:"600", md:"500"}} >
-                            Search
-                        </Typography>
-                        <Divider orientation="vertical" flexItem
+                <Stack direction="row" gap={4} sx={{ display: { xs: "none", md: "flex" } }}>
+                    {mainLinks.map((link) => (
+                        <Typography
+                            key={link.label}
+                            component={Link}
+                            href={link.href}
+                            fontSize={14}
+                            fontWeight={600}
+                            color={link.href === "/" && pathname === "/" ? "primary.main" : "secondary.main"}
                             sx={{
-                                bgcolor: "grey.main",
-                                padding: ".3px"
-                            }} />
-                    </Grid>
-
-                    <Grid width={{ xs: "70%", sm: "auto" }} flex={{ sm: 1 }} padding={{ xs: "4px 0", sm: "0" }} sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-                        <Stack direction="row" spacing={2}
+                                textDecoration: "none",
+                                py: 0.5,
+                                borderBottom: 2,
+                                borderColor: link.href === "/" && pathname === "/" ? "primary.main" : "transparent",
+                                "&:hover": { color: "primary.main", borderColor: "primary.main" },
+                            }}
                         >
-                            <Link href='/shop' style={{ textDecoration: "none" }}>
-                                <Typography color="#000000" fontSize={{ xs: "12px", sm: "16px" }} fontWeight={{ xs: 600}} >MEN</Typography>
-                            </Link>
-                            <Link href='/shop' style={{ textDecoration: "none" }}>
-                                <Typography fontSize={{ xs: "12px",sm:"16px" }} fontWeight={{ xs: 600 }} color="#000000">WOMEN</Typography>
-                            </Link>
-                            <Link href='/shop' style={{ textDecoration: "none" }}>
-                                <Typography fontSize={{ xs: "12px", sm: "16px" }} color="#000000">KIDS</Typography>
-                            </Link>
-                            <Link href='/shop' style={{ textDecoration: "none" }}>
-                                <Typography fontSize={{ xs: "12px", sm: "16px" }} color="#000000">BRANDS</Typography>
-                            </Link>
-                            <Link href='/shop' style={{ textDecoration: "none" }}>
-                                <Typography fontSize={{ xs: "12px", sm: "16px" }} color="#000000">OFFERS</Typography>
-                            </Link>
-                        </Stack>
-                    </Grid>
-                    <Grid display={{ sm: "flex", xs: "none" }} sx={{ borderLeft: "1.2px solid grey" }}>
-                        <Link href="/favorite" style={{ textDecoration: "none", display: "flex" }}>
-                            <Box sx={{ display: "flex", alignItems: "center", height: "100%", px: 2, gap: 1.5 }}>
-                                <Box color={"grey.main"} sx={{ display: "flex", alignItems: "center" }}>
-                                    <FavoriteBorderIcon />
-                                </Box>
-                                <Typography variant="body2" color="#000000" fontWeight={600}>
-                                    My Favorite
-                                </Typography>
-                                <Typography variant="body2" color={"grey.main"} fontWeight={600}>
-                                    {favoriteIds.length}
-                                </Typography>
-                            </Box>
-                        </Link>
-                    </Grid>
-
-                    <Grid display={{xs:"none",sm:"flex"}}  onClick={() =>
-                        setSideBar(
-                            (prev) =>
-                            (prev = {
-                                open: true,
-                                side: "right",
-                            })
-                        )
-                    }
-                        sx={{ cursor: "pointer", alignItems: "center", gap: 1.5, px: 2, borderLeft: "1.2px solid grey" }}>
-                        <LocalMallIcon />
-                        <Typography variant="body2" fontWeight={600}>
-                            My Cart  
+                            {link.label}
                         </Typography>
-                        <Typography variant="body2" color={"grey.main"} fontWeight={600}>
-                            {cartCount}
-                        </Typography>
-                    </Grid>
+                    ))}
+                </Stack>
 
-                    
-                        <Box display={{sm:"none"}}  justifyContent={"space-around"} sx={{ width: "100%", borderTop: "1px solid grey", }} >
-                            <Box sx={{ display: "flex", justifyContent: "space-evenly", padding: "4px 0" }}>
-                                <Link href="/favorite" >
-                                    <Box sx={{ display: "flex", justifyContent: "space-evenly", alignItems: "center" }}>
-                                        <Box color={"grey.main"} sx={{ margin: "0 10px" }}>
-                                            <FavoriteBorderIcon />
-                                        </Box>
-                                        <Typography fontSize={{xs: "12px"}} variant="body2" color="#000000" fontWeight={600}>
-                                            My Favorite
-                                        </Typography>
-                                        <Typography variant="body2" color={"grey.main"} fontWeight={600} sx={{ margin: "0 10px" }}>
-                                            {favoriteIds.length}
-                                        </Typography>
-                                    </Box>
-                                </Link>
-                            </Box>
-                            <Divider
-                                orientation="vertical"
-                                flexItem
-                                sx={{
-                                    bgcolor: "grey.main",
-                                    padding: ".3px",
-                                    marginRight: "0px"
-                                }} />
-                            <Box onClick={() =>
-                                setSideBar(
-                                    (prev) =>
-                                    (prev = {
-                                        open: true,
-                                        side: "right",
-                                    })
-                                )
-                            } sx={{ display: "flex", cursor: "pointer", justifyContent: "center", padding: "4px 0", alignItems: "center", gap: ".5em" }}>
-                                <LocalMallIcon />
-                            <Typography fontSize={{ xs: "12px", sm: "16px" }} variant="body2" fontWeight={600}>
-                                    My Cart
-                                </Typography>
-                                <Typography variant="body2" color={"grey.main"} fontWeight={600}>
-                                    {cartCount}
-                                </Typography>
-                            </Box>
-                        </Box>
-                    
-                </Grid>
-            </div>
-            <Sidebar
-                open={sideBar.open}
-                close={sideBarHandler}
-                anchor={sideBar.side}
-            />
-        </div>
-    )
-}
+                <Stack direction="row" alignItems="center" gap={0.5}>
+                    <IconButton aria-label="Search" onClick={() => setSearchOpen(true)}>
+                        <SearchIcon />
+                    </IconButton>
+                    <IconButton component={Link} href="/favorite" aria-label={`Wishlist, ${favoriteCount} items`}>
+                        <Badge badgeContent={favoriteCount} color="primary" max={99}>
+                            <FavoriteBorderIcon />
+                        </Badge>
+                    </IconButton>
+                    <IconButton aria-label={`Cart, ${cartCount} items`} onClick={() => setCartOpen(true)}>
+                        <Badge badgeContent={cartCount} color="primary" max={99}>
+                            <LocalMallOutlinedIcon />
+                        </Badge>
+                    </IconButton>
+                </Stack>
+            </Stack>
+
+            <SearchOverlay open={searchOpen} close={() => setSearchOpen(false)} />
+            <Sidebar open={menuOpen} close={() => setMenuOpen(false)} />
+            <CartDrawer open={cartOpen} close={() => setCartOpen(false)} />
+        </Box>
+    );
+};
+
 export default Header;

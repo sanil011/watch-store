@@ -12,6 +12,7 @@ import { cartActions } from "@/store/cartSlice";
 import { favoriteActions } from "@/store/favoriteSlice";
 import { useState, Fragment } from "react"
 import toast from 'react-hot-toast';
+import { showAddedToCart } from "@/lib/toast";
 import { FaHeart } from "react-icons/fa6";
 import { CiHeart } from "react-icons/ci";
 
@@ -32,7 +33,7 @@ const ProductDetail = ({ name }) => {
 
     const handleAddToCart = () => {
         dispatch(cartActions.addItem(slug))
-        toast.success("Added to cart", { id: "added-to-cart" })
+        showAddedToCart()
     }
 
     const handleClickFavorite = () => {
