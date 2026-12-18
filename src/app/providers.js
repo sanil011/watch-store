@@ -5,7 +5,10 @@ import { grey } from "@mui/material/colors";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { Provider } from "react-redux";
 import { Toaster } from "react-hot-toast";
+import { useEffect } from "react";
 import store from "@/store/store";
+import { cartActions } from "@/store/cartSlice";
+import { loadCart, saveCart } from "@/lib/cart-storage";
 
 const theme = createTheme({
   palette: {
@@ -29,6 +32,11 @@ const theme = createTheme({
 });
 
 export default function Providers({ children }) {
+  useEffect(() => {
+    store.dispatch(cartActions.setItems(loadCart()));
+    return store.subscribe(() => saveCart(store.getState().cart.items));
+  }, []);
+
   return (
     <Provider store={store}>
       <AppRouterCacheProvider>

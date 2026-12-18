@@ -7,6 +7,9 @@ export const cartSlice = createSlice({
     name: "cart",
     initialState,
     reducers: {
+        setItems: (state, action) => {
+            state.items = action.payload;
+        },
         addItem: (state, action) => {
             const id = action.payload;
             const existing = state.items.find((item) => item.id === id);
