@@ -6,7 +6,7 @@ export const Watches = {
         tags: ["DIGITAL", "SPORT"],
         description:
             "The Grand Camel is a timepiece designed to suit the masculine and confident man because of its combination of thick yet smooth cognac coated calf leather, the stainless steel case and hands.",
-        brand: "gucci",
+        brand: "Gucci",
         Manufacturer: "USA",
         color: ["brown"],
         Movement: "Automatic",

@@ -11,6 +11,9 @@ import { cartActions } from "@/store/cartSlice";
 import { favoriteActions } from "@/store/favoriteSlice";
 import toast from 'react-hot-toast';
 import { showAddedToCart } from "@/lib/toast";
+import { track } from "@/lib/track";
+import { toGa4Item, getEcommerce } from "@/lib/ga4-items";
+import { getWatchBySlug } from "@/store/watches";
 import { FaHeart } from "react-icons/fa6";
 import { CiHeart } from "react-icons/ci";
 
@@ -25,15 +28,19 @@ const Product = ({ name }) => {
     const handleAddToCart = () => {
         dispatch(cartActions.addItem(slug))
         showAddedToCart()
+        track("add_to_cart", getEcommerce([toGa4Item(getWatchBySlug(slug))]))
     }
 
     const handleClickFavorite = () => {
         dispatch(favoriteActions.addItem(slug))
+        track("add_to_wishlist", getEcommerce([toGa4Item(getWatchBySlug(slug))]))
     }
 
 
     const handleRemoveFavorite = () => {
         dispatch(favoriteActions.removeItem(slug))
+        // Custom event: GA4 has no standard remove_from_wishlist
+        track("remove_from_wishlist", getEcommerce([toGa4Item(getWatchBySlug(slug))]))
     }
 
     const raise = keyframes`

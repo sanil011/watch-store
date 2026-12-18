@@ -5,14 +5,25 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { Box, Button, Divider, Paper, Stack, Typography } from "@mui/material";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import { getOrder } from "@/lib/order";
+import { getOrder, markTracked } from "@/lib/order";
+import { track } from "@/lib/track";
+import { toGa4Items, getEcommerce } from "@/lib/ga4-items";
 
 const OrderPage = () => {
     const { id } = useParams();
     const [order, setOrder] = useState(undefined);
 
     useEffect(() => {
-        setOrder(getOrder(id));
+        const found = getOrder(id);
+        setOrder(found);
+        if (found && !found.tracked) {
+            track("purchase", {
+                ...getEcommerce(toGa4Items(found.items)),
+                transaction_id: found.id,
+                shipping: found.shipping,
+            });
+            markTracked(found.id);
+        }
     }, [id]);
 
     if (order === undefined) return null;

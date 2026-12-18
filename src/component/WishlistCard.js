@@ -8,14 +8,26 @@ import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { useDispatch } from "react-redux";
 import { cartActions } from "@/store/cartSlice";
 import { favoriteActions } from "@/store/favoriteSlice";
+import { track } from "@/lib/track";
+import { toGa4Item, getEcommerce } from "@/lib/ga4-items";
+import { getWatchBySlug } from "@/store/watches";
 
 const WishlistCard = ({ watch }) => {
     const dispatch = useDispatch();
     const href = `/product/${watch.slug}`;
 
-    const handleMoveToCart = () => {
+    const ecommerce = () => getEcommerce([toGa4Item(getWatchBySlug(watch.slug))]);
+
+    const handleRemove = () => {
         dispatch(favoriteActions.removeItem(watch.slug));
+        // Custom event: GA4 has no standard remove_from_wishlist
+        track("remove_from_wishlist", ecommerce());
+    };
+
+    const handleMoveToCart = () => {
+        handleRemove();
         dispatch(cartActions.addItem(watch.slug));
+        track("add_to_cart", ecommerce());
     };
 
     return (
@@ -70,7 +82,7 @@ const WishlistCard = ({ watch }) => {
                 </Button>
                 <IconButton
                     aria-label={`Remove ${watch.name} from wishlist`}
-                    onClick={() => dispatch(favoriteActions.removeItem(watch.slug))}
+                    onClick={handleRemove}
                     sx={{ border: 1, borderColor: grey[300], borderRadius: 2 }}
                 >
                     <DeleteOutlineIcon />

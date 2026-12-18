@@ -8,10 +8,29 @@ import RemoveIcon from "@mui/icons-material/Remove";
 import { useDispatch } from "react-redux";
 import { Watches } from "@/store/watches";
 import { cartActions } from "@/store/cartSlice";
+import { track } from "@/lib/track";
+import { toGa4Item, getEcommerce } from "@/lib/ga4-items";
 
 const CartItem = ({ item, compact = false }) => {
     const dispatch = useDispatch();
     const watch = Watches[item.name];
+
+    const ecommerce = (quantity) => getEcommerce([toGa4Item({ ...watch, name: item.name }, quantity)]);
+
+    const handleDecrement = () => {
+        dispatch(cartActions.decrementItem(item.id));
+        track("remove_from_cart", ecommerce(1));
+    };
+
+    const handleIncrement = () => {
+        dispatch(cartActions.addItem(item.id));
+        track("add_to_cart", ecommerce(1));
+    };
+
+    const handleDelete = () => {
+        dispatch(cartActions.removeItem(item.id));
+        track("remove_from_cart", ecommerce(item.quantity));
+    };
 
     return (
         <Stack direction="row" alignItems="center" gap={{ xs: 1, sm: 2 }} py={1.5}>
@@ -60,7 +79,7 @@ const CartItem = ({ item, compact = false }) => {
                     <IconButton
                         size="small"
                         aria-label={`Decrease quantity of ${item.name}`}
-                        onClick={() => dispatch(cartActions.decrementItem(item.id))}
+                        onClick={handleDecrement}
                     >
                         <RemoveIcon fontSize="small" />
                     </IconButton>
@@ -70,7 +89,7 @@ const CartItem = ({ item, compact = false }) => {
                     <IconButton
                         size="small"
                         aria-label={`Increase quantity of ${item.name}`}
-                        onClick={() => dispatch(cartActions.addItem(item.id))}
+                        onClick={handleIncrement}
                     >
                         <AddIcon fontSize="small" />
                     </IconButton>
@@ -82,7 +101,7 @@ const CartItem = ({ item, compact = false }) => {
             <IconButton
                 size="small"
                 aria-label={`Remove ${item.name} from cart`}
-                onClick={() => dispatch(cartActions.removeItem(item.id))}
+                onClick={handleDelete}
             >
                 <DeleteIcon fontSize="small" sx={{ color: "grey.main", opacity: 0.6 }} />
             </IconButton>

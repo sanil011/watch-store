@@ -8,6 +8,8 @@ import CartItem from "@/component/Cart/CartItem";
 import CartSummary from "@/component/Cart/CartSummary";
 import { cartActions, selectCartCount, selectCartItems, selectSubtotal } from "@/store/cartSlice";
 import { SHIPPING, saveOrder } from "@/lib/order";
+import { track } from "@/lib/track";
+import { toGa4Items, getEcommerce } from "@/lib/ga4-items";
 
 const Cart = () => {
     const dispatch = useDispatch();
@@ -17,6 +19,7 @@ const Cart = () => {
     const subtotal = useSelector(selectSubtotal);
 
     const handleCheckout = () => {
+        track("begin_checkout", getEcommerce(toGa4Items(cartItems)));
         const order = {
             id: `order_${Date.now()}`,
             items: cartItems,
