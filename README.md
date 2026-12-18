@@ -55,8 +55,10 @@ Site (Next.js)
 
 1. The site calls `track()`, which pushes the event to `window.dataLayer`.
 2. The GTM web container is loaded from the site's own domain at `/metrics/`. `src/proxy.js` rewrites that path to Google's tag gateway, so the scripts look first-party to browsers and blockers.
-3. A custom-event trigger in the web container (for example `CE - purchase`) fires a GA4 event tag. The tag reads `currency`, `value`, `items`, `transaction_id`, `shipping` and `event_id` from the `dataLayer`.
-4. The tag sends the hit to the server container on Stape (`/g/collect`) instead of straight to Google.
+3. The web container has two kinds of GA4 event tags:
+   - `add_to_cart`, `remove_from_cart` and `purchase` each have their own tag and Custom Event trigger (for example `CE - purchase`). These tags use manual parameters read from Data Layer Variables: `currency`, `value`, `items`, `event_id`, and for `purchase` also `transaction_id` and `shipping`.
+   - `view_item`, `add_to_wishlist`, `remove_from_wishlist` and `begin_checkout` share one generic tag. Its trigger is a Custom Event with the regex `^(view_item|add_to_wishlist|remove_from_wishlist|begin_checkout)$`, its event name is `{{Event}}`, and "Send Ecommerce data" reads the whole `ecommerce` object from the dataLayer. Adding another event only means extending the regex.
+4. The tags send the hits to the server container on Stape (`/g/collect`) instead of straight to Google.
 5. In the server container, a GA4 tag forwards all events on to GA4.
 
 ## How duplicates are prevented
