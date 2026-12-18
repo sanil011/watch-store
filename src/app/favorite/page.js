@@ -15,32 +15,31 @@ import {
 import { grey } from "@mui/material/colors";
 import { useSelector, useDispatch } from 'react-redux';
 import CloseIcon from "@mui/icons-material/Close";
-import CheckIcon from "@mui/icons-material/Check";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
-import { Watches } from "@/store/watches";
 import { favoriteActions } from "@/store/favoriteSlice";
 import { cartActions } from "@/store/cartSlice";
-import { Fragment } from "react";
+import { getWatchBySlug } from "@/store/watches";
 const Favorite = () => {
-    const { favoriteValue } = useSelector((state) => state.favorite);
-    const { cartValue } = useSelector((state) => state.cart)
+    const favoriteIds = useSelector((state) => state.favorite.ids);
     const dispatch = useDispatch();
     return (
         <Box>
-            <Typography variant="h4" fontWeight={600} m={3}>Whishlist</Typography>
+            <Typography variant="h4" fontWeight={600} m={3}>Wishlist</Typography>
             <Grid container >
 
-                {favoriteValue.length === 0 ? <Typography
+                {favoriteIds.length === 0 ? <Typography
                     variant="h6"
                     color={"secondary.main"}
                     fontWeight={600}
-                    mt={10}
+                    mt={2}
                     pl={3}
                 >
                     No products were added to the wishlist.
                 </Typography> :
-                    favoriteValue.map((db, idx) => (
-                        <Grid size={{ xs: 12, sm: 6, md: 3 }} key={idx} p={1}>
+                    favoriteIds.map((slug) => {
+                        const watch = getWatchBySlug(slug);
+                        return (
+                        <Grid size={{ xs: 12, sm: 6, md: 3 }} key={slug} p={1}>
                             <Card
                                 sx={{
                                     "&:hover": {
@@ -50,12 +49,12 @@ const Favorite = () => {
                             >
                                 <CardMedia
                                     component={"img"}
-                                    alt={db}
+                                    alt={watch.name}
                                     sx={{
                                         width: 150,
                                         mx: "auto",
                                     }}
-                                    image={Watches[db]["src"][0]}
+                                    image={watch.src[0]}
                                 />
                                 <CardContent>
                                     <Stack direction={"row"} justifyContent={"space-between"}>
@@ -69,7 +68,7 @@ const Favorite = () => {
                                             color={"secondary.main"}
                                             fontWeight={600}
                                         >
-                                            ₹{Watches[db]["price"]}
+                                            ₹{watch.price}
                                         </Typography>
                                     </Stack>
                                     <Typography
@@ -79,7 +78,7 @@ const Favorite = () => {
                                         textOverflow={"ellipsis"}
                                         whiteSpace={"nowrap"}
                                     >
-                                        {db}
+                                        {watch.name}
                                     </Typography>
                                     <Typography
                                         variant="body2"
@@ -89,7 +88,7 @@ const Favorite = () => {
                                         whiteSpace={"nowrap"}
                                         fontSize={"0.6rem"}
                                     >
-                                        TAGS: {Watches[db]["tags"].join(", ")}
+                                        TAGS: {watch.tags.join(", ")}
                                     </Typography>
                                 </CardContent>
 
@@ -117,7 +116,7 @@ const Favorite = () => {
                                             },
                                         }}
                                         onClick={() =>
-                                        { dispatch(favoriteActions.removeItem(db));}
+                                        { dispatch(favoriteActions.removeItem(slug));}
                                         }
                                     >
                                         <CloseIcon
@@ -128,8 +127,7 @@ const Favorite = () => {
                                         Remove
                                     </Button>
                                     <Button
-                                        // disabled={cart.indexOf(db) !== -1}
-                                        variant="outlined"
+                                                                        variant="outlined"
                                         color="white"
                                         sx={{
                                             bgcolor: "primary.main",
@@ -148,26 +146,17 @@ const Favorite = () => {
                                             },
                                         }}
                                         onClick={() => {
-                                            dispatch(favoriteActions.removeItem(db));
-                                            dispatch(cartActions.cart({ name: db, price: +Watches[db]["price"] }))
+                                            dispatch(favoriteActions.removeItem(slug));
+                                            dispatch(cartActions.addItem(slug))
                                         }}
                                     >
-                                        {cartValue.indexOf(db) === -1 && (
-                                            <Fragment>
-                                                <ShoppingCartOutlinedIcon /> Move to cart
-                                            </Fragment>
-                                        )}
-                                        {cartValue.indexOf(db) !== -1 && (
-                                            <Fragment>
-                                                <CheckIcon />
-                                                in cart
-                                            </Fragment>
-                                        )}
+                                        <ShoppingCartOutlinedIcon /> Move to cart
                                     </Button>
                                 </CardActions>
                             </Card>
                         </Grid>
-                    ))}
+                        );
+                    })}
             </Grid>
         </Box>
     )

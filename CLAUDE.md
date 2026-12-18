@@ -17,7 +17,7 @@ I need to be able to explain every line in an interview. So:
 - `src/store`: cartSlice, favoriteSlice, filterSlice, watches.js (product data, keyed by product name)
 
 Known problems:
-- `cartSlice` stores only product names, and `totalPrice` is added and subtracted by hand. Adding the same watch twice raises the total but not the item list, so totals go wrong.
+- `cartSlice` stores only product names, and `totalPrice` is added and subtracted by hand, so the total can go wrong (the favorites page "Move to cart" adds the price again for a watch already in the cart). There are no quantities.
 - The detail page reads the selected product from Redux (`filterSlice.detail`), not from the URL. A refresh or a shared link shows nothing.
 - The checkout button does nothing. There's no order or confirmation page.
 - `favoriteSlice` actions get a product object in some places and a name string in others.
@@ -44,12 +44,21 @@ Known problems:
 
 Done when: every page loads, product links work after a refresh, `npm run build` passes with no errors.
 
-## Phase 2: Fix the cart and wishlist state
-1. `cartSlice`: store `items: [{ id, name, price, quantity }]`, where `id` is the product slug and `price` is a number. Actions: `addItem`, `removeItem` (removes the whole line), and `setQuantity` if the cart UI needs it. Don't store the total; compute subtotal from items with a selector.
-2. Cart page: show the real quantity and line price, and use the computed subtotal. Shipping stays ₹20.
-3. `favoriteSlice`: store product ids (slugs) only. Every dispatch passes a slug, never an object or a name.
+## Phase 2: Cart with quantities, wishlist state
+Today the cart button is a toggle (add, then a check icon that removes). Change it to work like a normal shop: "Add to cart" always adds one more, and the cart page shows quantities.
 
-Done when: adding the same watch twice shows quantity 2 and the right total; removing a line updates the total correctly.
+1. `cartSlice`: store `items: [{ id, name, price, quantity }]`, where `id` is the product slug and `price` is a number. Actions:
+   - `addItem(id)`: quantity +1, or add the line with quantity 1
+   - `decrementItem(id)`: quantity −1; at 0 the line is removed
+   - `removeItem(id)`: removes the whole line
+   Don't store the total. Compute the subtotal (`price * quantity` summed) and the item count (quantities summed) with selectors.
+2. Product card and product page: the cart button is always "Add to cart" (no toggle, no remove). Show a react-hot-toast "Added to cart" on click.
+3. Header cart badge: shows the total quantity, not the number of lines.
+4. Cart page: each line shows a − / quantity / + stepper, the line price (`price * quantity`), and the existing delete icon. Use the computed subtotal; shipping stays ₹20. "You have N items" uses the total quantity.
+5. Favorites page "Move to cart": removes from favorites and adds one to the cart (quantity +1 if it's already there).
+6. `favoriteSlice`: store product ids (slugs) only. Every dispatch passes a slug, never an object or a name.
+
+Done when: clicking "Add to cart" three times on one watch shows quantity 3 and the right totals in the cart and the header badge; −, + and delete all update the totals correctly.
 
 ## Phase 3: Checkout and order page
 1. Checkout button on the cart page: create an order `{ id: "order_<timestamp>", items, value, shipping, currency: "INR", createdAt, tracked: false }`, save it in `localStorage` under `orders`, clear the cart, and `router.push("/order/<id>")`.
@@ -75,14 +84,15 @@ Create `src/lib/ga4-items.js` with `toGa4Item(product, quantity = 1)` returning:
 Every event's `ecommerce` object is `{ currency: "INR", value, items: [...] }`, where `value` is the sum of `price * quantity` of the items in that event.
 
 ## Phase 5: Events
-Exactly these 6 events. Fire them from the click handler or page effect, not from inside reducers.
+Exactly these 7 events. Fire them from the click handler or page effect, not from inside reducers.
 
 | Event | Fires when | Items |
 |---|---|---|
 | `view_item` | Product page mounts | that product |
 | `add_to_wishlist` | Heart turned on (product card, product page) | that product |
 | `remove_from_wishlist` | Heart turned off, or removed on the favorites page | that product |
-| `add_to_cart` | Add to cart (product card, product page, favorites page) | that product, quantity 1 |
+| `add_to_cart` | Add to cart (product card, product page, favorites page) or + in the cart | that product, quantity 1 |
+| `remove_from_cart` | − in the cart, or the delete icon | that product; quantity 1 for −, the line's full quantity for delete |
 | `begin_checkout` | Checkout button clicked, before the order is created | all cart items |
 | `purchase` | Order page mounts and the order has `tracked: false` | all order items |
 
@@ -90,6 +100,8 @@ Rules:
 - `purchase` also sets `ecommerce.transaction_id` = order id, plus `shipping`. After pushing, call `markTracked(id)`. A refresh of the order page must not fire `purchase` again.
 - `view_item` fires once per product page view. React Strict Mode runs effects twice in development; guard with a ref so dev doesn't show doubles, and note in a comment why.
 - The favorites page "move to cart" button fires `remove_from_wishlist` and then `add_to_cart`. That's intended.
+- Every click on "Add to cart" or + fires its own `add_to_cart` with its own `event_id`. Three clicks are three real adds, not duplicates.
+- `remove_from_cart` for the delete icon uses the quantity that was in the cart, so `value` matches what was removed.
 - `remove_from_wishlist` is a custom event (GA4 has no standard one). Add a one-line comment saying so.
 
 ## Phase 6: GTM, Google tag gateway, env
@@ -103,7 +115,7 @@ Done when: on the deployed site, `/metrics/healthy` returns 200, and `gtm.js` lo
 A small fixed panel listing the last 10 dataLayer events (name, event_id, value). It shows only when the URL has `?debug=1`. `track()` dispatches a `datalayer-push` window event that the panel listens to.
 
 ## Phase 8: README
-Sections: what it is, live link, stack, the 6 events table, data flow (site → dataLayer → GTM web container via the tag gateway → sGTM on Stape → GA4), how dedup works (event_id, transaction_id, tracked flag), how to verify (GTM Preview, Network tab, sGTM Preview, GA4 DebugView), and local setup with env vars. Leave placeholders for screenshots.
+Sections: what it is, live link, stack, the 7 events table, data flow (site → dataLayer → GTM web container via the tag gateway → sGTM on Stape → GA4), how dedup works (event_id, transaction_id, tracked flag), how to verify (GTM Preview, Network tab, sGTM Preview, GA4 DebugView), and local setup with env vars. Leave placeholders for screenshots.
 
 ## Coding rules
 - Plain JavaScript, functional components, hooks.

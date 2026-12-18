@@ -16,10 +16,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={sourceSans.variable}>
-      <body>
+      <body className={sourceSans.className} style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
         <Providers>
           <Header />
-          {children}
+          <main style={{ flex: 1 }}>{children}</main>
           <Footer />
         </Providers>
       </body>

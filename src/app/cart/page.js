@@ -20,6 +20,8 @@ import {
     Grid
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import PriorityHighIcon from "@mui/icons-material/PriorityHigh";
 import { useSelector, useDispatch } from "react-redux";
 import { useState, useEffect, Fragment } from "react";
@@ -27,18 +29,20 @@ import { Watches } from "@/store/watches";
 import PaypalIcon from "@/component/Cart/PaypalIcon";
 import MasterCardIcon from "@/component/Cart/MasterCradIcon";
 import VisAIcon from "@/component/Cart/VisaIcon";
-import { cartActions } from "@/store/cartSlice";
+import { cartActions, selectCartItems, selectCartCount, selectSubtotal } from "@/store/cartSlice";
 import AmericanExpressIcon from "@/component/Cart/AmericanExpressIcon";
 import ArrowRightAltIcon from "@mui/icons-material/ArrowRightAlt";
 
 const Cart = () => {
     const dispatch = useDispatch();
-    const { cartValue, totalPrice } = useSelector((state) => state.cart);
+    const cartItems = useSelector(selectCartItems);
+    const cartCount = useSelector(selectCartCount);
+    const subtotal = useSelector(selectSubtotal);
     const [card, setCard] = useState("paypal");
     return (
         <Box p={3}>
             <Paper >
-                {!cartValue.length && (
+                {!cartItems.length && (
                     <Box width={"100%"}>
                         <Typography variant="h6" p={2} color={"secondary.main"} fontWeight={700}>
                             Shopping Cart
@@ -69,7 +73,7 @@ const Cart = () => {
                     </Box>
                 )}
 
-                {!!cartValue.length && (
+                {!!cartItems.length && (
                     <Grid container justifyContent={"space-between"} >
                         <Grid size={{ xs: 12, sm: 12, md: 8 }}>
                             <Stack flex={1}
@@ -98,7 +102,7 @@ const Cart = () => {
                                             xs: "0.8rem",
                                         }}
                                     >
-                                        You have {cartValue.length} items in your cart
+                                        You have {cartCount} items in your cart
                                     </Typography>
                                     <Stack
                                         direction={"row"}
@@ -126,9 +130,9 @@ const Cart = () => {
                                 </Stack>
                             </Stack>
                             <Stack spacing={2}>
-                                {cartValue.map((item, index) => (
+                                {cartItems.map((item) => (
                                     <Card
-                                        key={index}
+                                        key={item.id}
                                         my={1}
                                         sx={{
                                             display: "flex",
@@ -154,8 +158,8 @@ const Cart = () => {
                                                     xs: 85,
                                                 },
                                             }}
-                                            image={Watches[item]["src"][0]}
-                                            alt={item}
+                                            image={Watches[item.name]["src"][0]}
+                                            alt={item.name}
                                         />
                                         <CardContent
                                             sx={{
@@ -185,7 +189,7 @@ const Cart = () => {
                                                     xs: "0.8rem",
                                                 }}
                                             >
-                                                {item}
+                                                {item.name}
                                             </Typography>
                                             <Typography
                                                 variant="body2"
@@ -195,9 +199,33 @@ const Cart = () => {
                                                     xs: "0.6rem",
                                                 }}
                                             >
-                                                {Watches[item]["brand"].toUpperCase()}
+                                                {Watches[item.name]["brand"].toUpperCase()}
                                             </Typography>
                                         </CardContent>
+                                        <Stack direction="row" alignItems="center">
+                                            <IconButton
+                                                size="small"
+                                                aria-label={`Decrease quantity of ${item.name}`}
+                                                onClick={() => dispatch(cartActions.decrementItem(item.id))}
+                                            >
+                                                <RemoveIcon fontSize="small" />
+                                            </IconButton>
+                                            <Typography
+                                                color="grey.main"
+                                                fontSize={{ sm: "1rem", xs: "0.8rem" }}
+                                                minWidth="1.5em"
+                                                textAlign="center"
+                                            >
+                                                {item.quantity}
+                                            </Typography>
+                                            <IconButton
+                                                size="small"
+                                                aria-label={`Increase quantity of ${item.name}`}
+                                                onClick={() => dispatch(cartActions.addItem(item.id))}
+                                            >
+                                                <AddIcon fontSize="small" />
+                                            </IconButton>
+                                        </Stack>
                                         <CardContent
                                             color={"grey.main"}
                                             sx={{
@@ -211,31 +239,12 @@ const Cart = () => {
                                                 },
                                             }}
                                         >
-                                            1
-                                        </CardContent>
-                                        <CardContent
-                                            color={"grey.main"}
-                                            sx={{
-                                                fontSize: {
-                                                    sm: "1rem",
-                                                    xs: "0.8rem",
-                                                },
-                                                p: {
-                                                    sm: 2,
-                                                    xs: 0.5,
-                                                },
-                                            }}
-                                        >
-                                            ₹{Watches[item]["price"]}
+                                            ₹{item.price * item.quantity}
                                         </CardContent>
                                         <IconButton
+                                            aria-label={`Remove ${item.name} from cart`}
                                             onClick={() =>
-                                                dispatch(
-                                                    cartActions.removeItem({
-                                                        name: item,
-                                                        price: Watches[item]["price"],
-                                                    })
-                                                )
+                                                dispatch(cartActions.removeItem(item.id))
                                             }
                                         >
                                             <DeleteIcon
@@ -415,7 +424,7 @@ const Cart = () => {
                                                 color="white.main"
                                                 fontWeight={600}
                                             >
-                                                ₹{totalPrice}
+                                                ₹{subtotal}
                                             </Typography>
                                         </Stack>
                                         <Stack justifyContent={"space-between"} direction="row">
@@ -447,7 +456,7 @@ const Cart = () => {
                                                 color="white.main"
                                                 fontWeight={600}
                                             >
-                                                ₹{20 + totalPrice}
+                                                ₹{20 + subtotal}
                                             </Typography>
                                         </Stack>
                                     </Stack>
@@ -466,14 +475,14 @@ const Cart = () => {
                                                 backgroundColor: "#179f675e !important",
                                             },
                                         }}
-                                        disabled={!cartValue.length}
+                                        disabled={!cartItems.length}
                                     >
                                         <Typography
                                             color="white.main"
                                             fontWeight={600}
                                             variant="body2"
                                         >
-                                            ₹{totalPrice}
+                                            ₹{20 + subtotal}
                                         </Typography>
                                         <Stack direction="row" alignItems="center" spacing={1}>
                                             <Typography
@@ -482,7 +491,7 @@ const Cart = () => {
                                                 fontWeight={600}
                                                 variant="body2"
                                             >
-                                                {cartValue.length ? "CHECKOUT" : "CART IS EMPTY"}
+                                                {cartItems.length ? "CHECKOUT" : "CART IS EMPTY"}
                                             </Typography>
                                             <ArrowRightAltIcon sx={{ color: "white.main" }} />
                                         </Stack>

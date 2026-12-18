@@ -113,10 +113,7 @@ const Footer = () => {
             >
                 <Grid size={{ md: 3, sm: 6, xs: 12 }}
                     container
-                    justifyContent={{
-                        md: "center",
-                        xs: "start",
-                    }}
+                    justifyContent="flex-start"
                     pl={{
                         md: 1,
                         sm: 2,
@@ -137,11 +134,8 @@ const Footer = () => {
                 </Grid>
                 <Grid size={{ md: 3, sm: 6, xs: 12 }}
                     container
-                    justifyContent={{
-                        md: "center",
-                        xs: "start",
-                    }}
-                    mt={4}
+                    justifyContent="flex-start"
+                    mt={{ xs: 4, md: 0 }}
                     display={"flex"}
                     flexDirection={"column"}
                 >
@@ -153,11 +147,8 @@ const Footer = () => {
 
                 <Grid size={{ md: 3, sm: 6, xs: 12 }}
                     container
-                    justifyContent={{
-                        md: "center",
-                        xs: "start",
-                    }}
-                    mt={4}
+                    justifyContent="flex-start"
+                    mt={{ xs: 4, md: 0 }}
                     pl={{
                         md: 0,
                         sm: 2,
@@ -174,11 +165,8 @@ const Footer = () => {
 
                 <Grid size={{ md: 3, sm: 6, xs: 12 }}
                     container
-                    mt={4}
-                    justifyContent={{
-                        md: "center",
-                        xs: "start",
-                    }}
+                    mt={{ xs: 4, md: 0 }}
+                    justifyContent="flex-start"
                     display={"flex"}
                     flexDirection={"column"}
                 >

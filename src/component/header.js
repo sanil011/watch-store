@@ -13,6 +13,7 @@ import MenuIcon from "@mui/icons-material/Menu";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
+import { selectCartCount } from "@/store/cartSlice";
 import CloseIcon from "@mui/icons-material/Close";
 import { grey } from "@mui/material/colors";
 import Sidebar from "./sidebar";
@@ -21,8 +22,8 @@ const Header = () => {
 
    
     const [isSearching, setIsSearching] = useState(false);
-    const { cartValue } = useSelector((state) => state.cart)
-    const { favoriteValue } = useSelector((state) => state.favorite)
+    const cartCount = useSelector(selectCartCount)
+    const favoriteIds = useSelector((state) => state.favorite.ids)
     const pathname = usePathname();
     const [sideBar, setSideBar] = useState({
         open: false,
@@ -295,12 +296,12 @@ const Header = () => {
 
             <div style={{ borderBottom: "1.3px solid grey" }}>
                 <Grid container>
-                    <Grid size={{ md: 2 }}
-                        width={{ xs: "30%", sm: "8%"}}
+                    <Grid
+                        width={{ xs: "30%", sm: "auto" }}
                         padding={{ xs:"4px 0",sm:"0"}}
                         sx={{
                         display: "flex", justifyContent: "space-around",
-                        alignItems: "center", cursor: "pointer",
+                        alignItems: "center", cursor: "pointer", gap: { sm: 1.5 }, pl: { sm: 2 },
                     }}
                         onClick={handleToggle}
                     >
@@ -315,7 +316,7 @@ const Header = () => {
                             }} />
                     </Grid>
 
-                    <Grid size={{ md: 6 }} width={{ xs: "70%"}} padding={{ xs: "4px 0", sm: "0" }} sx={{ display: "flex", justifyContent: "center", alignContent: "center" }}>
+                    <Grid width={{ xs: "70%", sm: "auto" }} flex={{ sm: 1 }} padding={{ xs: "4px 0", sm: "0" }} sx={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
                         <Stack direction="row" spacing={2}
                         >
                             <Link href='/shop' style={{ textDecoration: "none" }}>
@@ -335,40 +336,23 @@ const Header = () => {
                             </Link>
                         </Stack>
                     </Grid>
-                    <Grid size={{ md: 2 }} display={{ sm: "flex", xs: "none" }} justifyContent={"space-evenly"}
-                        width={{  sm: "12%" }} >
-                        <Link href="/favorite" style={{ textDecoration: "none" }}>
-                            <Box sx={{ display: "flex", justifyContent: "space-evenly" }}>
-                                <Divider
-                                    orientation="vertical"
-                                    flexItem
-                                    sx={{
-                                        bgcolor: "grey.main",
-                                        padding: ".3px",
-                                        marginLeft: "0px"
-                                    }} />
-                                <Box color={"grey.main"} sx={{ margin: "0 10px" }}>
+                    <Grid display={{ sm: "flex", xs: "none" }} sx={{ borderLeft: "1.2px solid grey" }}>
+                        <Link href="/favorite" style={{ textDecoration: "none", display: "flex" }}>
+                            <Box sx={{ display: "flex", alignItems: "center", height: "100%", px: 2, gap: 1.5 }}>
+                                <Box color={"grey.main"} sx={{ display: "flex", alignItems: "center" }}>
                                     <FavoriteBorderIcon />
                                 </Box>
                                 <Typography variant="body2" color="#000000" fontWeight={600}>
                                     My Favorite
                                 </Typography>
-                                <Typography variant="body2" color={"grey.main"} fontWeight={600} sx={{ margin: "0 10px" }}>
-                                    {favoriteValue.length}
+                                <Typography variant="body2" color={"grey.main"} fontWeight={600}>
+                                    {favoriteIds.length}
                                 </Typography>
-                                <Divider
-                                    orientation="vertical"
-                                    flexItem
-                                    sx={{
-                                        bgcolor: "grey.main",
-                                        padding: ".3px",
-                                        marginRight: "0px"
-                                    }} />
                             </Box>
                         </Link>
                     </Grid>
 
-                    <Grid size={{ md: 2 }} display={{xs:"none",sm:"flex"}}  onClick={() =>
+                    <Grid display={{xs:"none",sm:"flex"}}  onClick={() =>
                         setSideBar(
                             (prev) =>
                             (prev = {
@@ -377,14 +361,13 @@ const Header = () => {
                             })
                         )
                     }
-                        width={{sm:"10%"}}
-                        sx={{ cursor: "pointer", justifyContent: "space-evenly" }}>
+                        sx={{ cursor: "pointer", alignItems: "center", gap: 1.5, px: 2, borderLeft: "1.2px solid grey" }}>
                         <LocalMallIcon />
                         <Typography variant="body2" fontWeight={600}>
                             My Cart  
                         </Typography>
                         <Typography variant="body2" color={"grey.main"} fontWeight={600}>
-                            {cartValue.length}
+                            {cartCount}
                         </Typography>
                     </Grid>
 
@@ -400,7 +383,7 @@ const Header = () => {
                                             My Favorite
                                         </Typography>
                                         <Typography variant="body2" color={"grey.main"} fontWeight={600} sx={{ margin: "0 10px" }}>
-                                            {favoriteValue.length}
+                                            {favoriteIds.length}
                                         </Typography>
                                     </Box>
                                 </Link>
@@ -427,7 +410,7 @@ const Header = () => {
                                     My Cart
                                 </Typography>
                                 <Typography variant="body2" color={"grey.main"} fontWeight={600}>
-                                    {cartValue.length}
+                                    {cartCount}
                                 </Typography>
                             </Box>
                         </Box>

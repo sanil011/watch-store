@@ -20,10 +20,11 @@ import Link from "next/link";
 import { Fragment } from "react";
 import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
 import { grey } from "@mui/material/colors";
-import { cartActions } from "@/store/cartSlice";
+import { cartActions, selectCartItems, selectSubtotal } from "@/store/cartSlice";
 
 const Sidebar = ({ open, close, anchor }) => {
-    const { cartValue, totalPrice } = useSelector((state) => state.cart);
+    const cartItems = useSelector(selectCartItems);
+    const subtotal = useSelector(selectSubtotal);
     const dispatch = useDispatch();
     const pathname = usePathname();
     return (
@@ -78,7 +79,7 @@ const Sidebar = ({ open, close, anchor }) => {
                             </ListItemIcon>
                         </ListItem>
 
-                        {cartValue.length > 0 && (
+                        {cartItems.length > 0 && (
                             <Box>
                                 <ListItem>
                                     <List
@@ -86,13 +87,13 @@ const Sidebar = ({ open, close, anchor }) => {
                                             borderBottom: 1,
                                             borderColor: `${grey[300]} !important`,
                                         }}>
-                                        {cartValue?.map((db, idx) => (
-                                            <ListItem key={idx}>
+                                        {cartItems.map((item) => (
+                                            <ListItem key={item.id}>
                                                 <Stack direction="row" width={"100%"}>
                                                     <Box width={"80px"}>
                                                         <img
-                                                            src={Watches[db]["src"][0]}
-                                                            alt={db}
+                                                            src={Watches[item.name]["src"][0]}
+                                                            alt={item.name}
                                                             style={{
                                                                 maxWidth: "100%",
                                                             }}
@@ -103,14 +104,14 @@ const Sidebar = ({ open, close, anchor }) => {
                                                             color="primary.main"
                                                             variant="subtitle1"
                                                         >
-                                                            {db}
+                                                            {item.name}
                                                         </Typography>
                                                         <Typography color="grey.main" variant="subtitle1">
-                                                            1 x ₹{Watches[db]["price"]}
+                                                            {item.quantity} x ₹{item.price}
                                                         </Typography>
                                                     </Stack>
                                                     <ListItemIcon
-                                                        onClick={() => dispatch(cartActions.removeItem({ name: db, price: + Watches[db]["price"] }))}
+                                                        onClick={() => dispatch(cartActions.removeItem(item.id))}
                                                     >
                                                         <CloseIcon />
                                                     </ListItemIcon>
@@ -130,7 +131,7 @@ const Sidebar = ({ open, close, anchor }) => {
                                             <Typography
                                                 color={"grey.main"}
                                             >
-                                                ₹{totalPrice}
+                                                ₹{subtotal}
                                             </Typography>
                                         </Typography>
                                     </ListItemText>
@@ -166,7 +167,7 @@ const Sidebar = ({ open, close, anchor }) => {
                             </Box>
                         )}
 
-                        {cartValue.length === 0 && (
+                        {cartItems.length === 0 && (
                             <ListItem>
                                 <ListItemText
                                     disableTypography

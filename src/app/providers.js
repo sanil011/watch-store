@@ -33,7 +33,7 @@ export default function Providers({ children }) {
     <Provider store={store}>
       <AppRouterCacheProvider>
         <Toaster
-          position="top-right"
+          position="bottom-right"
           toastOptions={{
             success: {
               theme: {

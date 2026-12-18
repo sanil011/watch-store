@@ -9,33 +9,30 @@ import Link from "next/link";
 import { useDispatch, useSelector } from 'react-redux';
 import { cartActions } from "@/store/cartSlice";
 import { favoriteActions } from "@/store/favoriteSlice";
-import CheckIcon from "@mui/icons-material/Check";
 import toast from 'react-hot-toast';
 import { FaHeart } from "react-icons/fa6";
 import { CiHeart } from "react-icons/ci";
 
 
-const Product = (name) => {
-    const item = Watches[name.name];
-    const { cartValue } = useSelector((state) => state.cart);
-    const { favoriteValue } = useSelector((state) => state.favorite);
-    const isInCart = cartValue.indexOf(name.name) !== -1;
-    const isInFavorites = favoriteValue.indexOf(name.name) !== -1;
+const Product = ({ name }) => {
+    const item = Watches[name];
+    const slug = item.slug;
+    const favoriteIds = useSelector((state) => state.favorite.ids);
+    const isInFavorites = favoriteIds.includes(slug);
     const dispatch = useDispatch();
     const [show, setShow] = useState(false)
-    const handleClickCart = () => {
-        dispatch(cartActions.cart({ name: name.name, price: +item?.price }))
+    const handleAddToCart = () => {
+        dispatch(cartActions.addItem(slug))
+        toast.success("Added to cart", { id: "added-to-cart" })
     }
-    const handleRemoveCart = () => {
-        dispatch(cartActions.removeItem({ name: name.name, price: +item?.price }))
-    }
+
     const handleClickFavorite = () => {
-        dispatch(favoriteActions.favorite(name))
+        dispatch(favoriteActions.addItem(slug))
     }
 
 
     const handleRemoveFavorite = () => {
-        dispatch(favoriteActions.removeItem(name.name))
+        dispatch(favoriteActions.removeItem(slug))
     }
 
     const raise = keyframes`
@@ -76,7 +73,7 @@ const Product = (name) => {
                     opacity: "0",
                     animation: `${raise} 200ms linear 1 forwards `,
                 }} textAlign={"center"}>
-                {name?.name}
+                {name}
                 <br /> ₹{item?.price}
             </Typography>}
 
@@ -102,36 +99,10 @@ const Product = (name) => {
                             backgroundColor: "secondary.main",
                         },
                     }}
-                    onClick={() => {
-                        if (!isInCart) {    
-                        handleClickCart();
-                            toast.success(`Successfully Added to Cart`);
-                        } else {
-                            handleRemoveCart();
-                            toast.success(`Successfully remove from Cart`);
-                        }
-                    }}
+                    onClick={handleAddToCart}
                 >
-
-
-                    {!isInCart && (
-                        <Fragment>
-                            <ShoppingCartOutlinedIcon
-                                
-                                sx={{ fontSize: { md: "1.5rem", sm: "1rem", xs: "1.5rem" } }}
-                            />
-                            ADD TO CART
-                        </Fragment>
-                    )}
-                    {isInCart && (
-                        <Fragment>
-                            <CheckIcon
-                                sx={{ fontSize: { md: "1.5rem", sm: "1rem", xs: "1.5rem" } }}
-                            />
-                            ADDED
-                        </Fragment>
-                    )}
-
+                    <ShoppingCartOutlinedIcon sx={{ fontSize: { md: "1.5rem", sm: "1rem", xs: "1.5rem" } }} />
+                    ADD TO CART
                 </Button>
                 <Button
                     variant='text'

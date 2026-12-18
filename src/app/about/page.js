@@ -7,7 +7,7 @@ import FiberManualRecordIcon from "@mui/icons-material/FiberManualRecord";
 
 const About = () => {
     return (
-        <Grid container p={1} gap={{ xs: 1, sm: 0, md: 0 }} sx={{ justifyContent: "space-between", }}>
+        <Grid container p={1} pb={4} gap={{ xs: 1, sm: 0, md: 0 }} sx={{ justifyContent: "space-between", }}>
             <Grid size={{ xs: 12, sm: 12, md: 6 }} flexDirection={"column"} rowGap={5}>
                 <div style={{ overflow: "hidden", paddingRight: "10px", textAlign: "center" }}>
                     <Image src={About1} sx={{
